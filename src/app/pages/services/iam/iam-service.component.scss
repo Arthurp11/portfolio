@@ -1,0 +1,275 @@
+.iam-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.iam-eyebrow {
+  margin-bottom: 4px;
+  font-family: var(--cs-font-mono);
+  font-size: 0.78rem;
+  color: var(--cs-text-secondary);
+}
+
+.iam-role-sep {
+  margin: 0 4px;
+  color: var(--cs-text-secondary);
+}
+
+.iam-role-accent {
+  color: var(--cs-accent);
+  font-weight: 600;
+}
+
+.iam-arn-row,
+.iam-policies-title,
+.iam-policy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.iam-arn-row {
+  margin-top: 8px;
+}
+
+.iam-arn-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cs-text-secondary);
+}
+
+.iam-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cs-success);
+}
+
+.iam-summary-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.iam-summary-text {
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.iam-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cs-border);
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.iam-meta-item,
+.iam-lang-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.iam-meta-label,
+.iam-meta-sub,
+.iam-policy-subtitle {
+  font-size: 0.76rem;
+  color: var(--cs-text-secondary);
+}
+
+.iam-meta-label {
+  font-weight: 600;
+}
+
+.iam-meta-value {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.iam-lang-list {
+  font-size: 0.84rem;
+}
+
+.iam-segmented {
+  display: inline-flex;
+  padding: 2px;
+  background: var(--cs-bg-canvas);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-sm);
+}
+
+.iam-segment {
+  padding: 5px 12px;
+  font: 600 0.8rem var(--cs-font-sans);
+  color: var(--cs-text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-accent);
+    outline-offset: 1px;
+  }
+
+  &.is-active {
+    color: #0f141a;
+    background: var(--cs-brand);
+  }
+}
+
+.iam-segmented-sm .iam-segment {
+  padding: 3px 9px;
+  font-size: 0.74rem;
+}
+
+.iam-all-json {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.iam-all-caption {
+  font-size: 0.8rem;
+  color: var(--cs-text-secondary);
+}
+
+.iam-policy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--cs-bg-surface-alt);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &.is-highlighted {
+    border-color: var(--cs-brand);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--cs-brand) 30%, transparent);
+  }
+}
+
+.iam-policy-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.iam-policy-name {
+  font-family: var(--cs-font-mono);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cs-accent);
+}
+
+.iam-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+// JSON token palette. Dark is the default; the light theme overrides below.
+// Each value can be overridden by a global --cs-json-* variable.
+.iam-json-panel {
+  --iam-json-key: var(--cs-json-key, #7cc4ff);
+  --iam-json-str: var(--cs-json-str, #a7e3a0);
+  --iam-json-num: var(--cs-json-num, #f5b971);
+  --iam-json-bool: var(--cs-json-bool, #d39bff);
+  --iam-json-punct: var(--cs-json-punct, #9aa6b2);
+  --iam-json-ln: var(--cs-json-ln, #5d6977);
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+:host-context(html[data-theme='light']) .iam-json-panel {
+  --iam-json-key: var(--cs-json-key, #0b5cad);
+  --iam-json-str: var(--cs-json-str, #1d6b2f);
+  --iam-json-num: var(--cs-json-num, #a24a00);
+  --iam-json-bool: var(--cs-json-bool, #7a2ea8);
+  --iam-json-punct: var(--cs-json-punct, #4a5563);
+  --iam-json-ln: var(--cs-json-ln, #8a94a0);
+}
+
+.iam-json-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.iam-json-filename {
+  font-family: var(--cs-font-mono);
+  font-size: 0.74rem;
+  color: var(--cs-text-secondary);
+}
+
+.iam-json-buttons {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.iam-json-block {
+  margin: 0;
+  padding: 10px 0;
+  max-height: 420px;
+  overflow: auto;
+  font: 0.76rem/1.55 var(--cs-font-mono);
+  color: var(--cs-text-primary);
+  background: var(--cs-bg-canvas);
+  border: 1px solid var(--cs-border);
+  border-radius: var(--cs-radius-sm);
+
+  &:focus-visible {
+    outline: 2px solid var(--cs-accent);
+    outline-offset: 1px;
+  }
+}
+
+// Injected via [innerHTML]: needs ::ng-deep to escape encapsulation.
+.iam-json-block ::ng-deep {
+  .iam-json-line {
+    display: grid;
+    grid-template-columns: 3ch minmax(0, 1fr);
+    gap: 14px;
+    padding-right: 14px;
+    white-space: pre;
+  }
+
+  .iam-json-ln {
+    padding-left: 8px;
+    text-align: right;
+    color: var(--iam-json-ln);
+    user-select: none;
+  }
+
+  .iam-json-code {
+    min-width: 0;
+  }
+
+  .tok-key { color: var(--iam-json-key); }
+  .tok-str { color: var(--iam-json-str); }
+  .tok-num { color: var(--iam-json-num); }
+  .tok-bool,
+  .tok-null { color: var(--iam-json-bool); }
+  .tok-punct { color: var(--iam-json-punct); }
+}

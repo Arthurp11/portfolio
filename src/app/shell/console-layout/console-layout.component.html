@@ -1,0 +1,39 @@
+<header class="cs-console-header no-print">
+  <app-top-nav-bar />
+</header>
+
+<div class="cs-console-body">
+  @if (state.viewMode() === 'console') {
+    <app-service-sidebar />
+  }
+
+  <div class="cs-console-col">
+  @if (state.provider() === 'azure' && state.viewMode() === 'console') {
+    <nav class="cs-breadcrumb no-print" [attr.aria-label]="i18n.text('Trilha de navegação', 'Breadcrumb')">
+      <a routerLink="/">Home</a>
+      @if (currentService(); as svc) {
+        <span class="bc-sep" aria-hidden="true">&gt;</span>
+        <span class="bc-cur" aria-current="page">{{ state.meta(svc).name }}</span>
+      }
+    </nav>
+  }
+
+  <main
+    class="cs-console-main"
+    [class.has-cloudshell]="state.cloudShellOpen()"
+    [class.is-cv]="state.viewMode() === 'cv'"
+  >
+    <div class="cs-console-content">
+      @if (state.viewMode() === 'cv') {
+        <app-classic-cv />
+      } @else {
+        <router-outlet />
+      }
+    </div>
+  </main>
+  </div>
+</div>
+
+<app-cloud-shell />
+<app-command-palette />
+<app-onboarding-tour />

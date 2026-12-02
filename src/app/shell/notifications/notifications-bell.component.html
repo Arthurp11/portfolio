@@ -1,0 +1,82 @@
+<button
+  #bell
+  type="button"
+  class="nb-btn"
+  [class.on]="open()"
+  (click)="toggle()"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="open()"
+  [attr.aria-label]="buttonLabel()"
+  [title]="i18n.text('Notificações', 'Notifications')"
+>
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <path d="M4 11V7.2a4 4 0 118 0V11l1.2 1.6H2.8L4 11z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+    <path d="M6.5 13.6a1.5 1.5 0 003 0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+  </svg>
+  @if (unreadCount() > 0) {
+    <span class="nb-badge">{{ unreadCount() > 99 ? '99+' : unreadCount() }}</span>
+  }
+</button>
+
+@if (open()) {
+  <div class="cs-panel nb-panel" role="dialog" [attr.aria-label]="panelTitle()">
+    <div class="cs-panel-header nb-head">
+      <div class="nb-htitle">
+        <span>{{ panelTitle() }}</span>
+        <span class="nb-sub">{{ i18n.text('Notificações', 'Notifications') }}</span>
+      </div>
+      <button type="button" class="nb-link" [disabled]="unreadCount() === 0" (click)="markAllRead()">
+        {{ i18n.text('Marcar todas como lidas', 'Mark all as read') }}
+      </button>
+    </div>
+
+    <div class="nb-tabs" role="group" [attr.aria-label]="i18n.text('Filtrar notificações', 'Filter notifications')">
+      <button
+        type="button"
+        class="nb-tab"
+        [class.on]="filter() === 'all'"
+        [attr.aria-pressed]="filter() === 'all'"
+        (click)="filter.set('all')"
+      >
+        {{ i18n.text('Todas', 'All') }}
+        <span class="nb-count">{{ items.length }}</span>
+      </button>
+      <button
+        type="button"
+        class="nb-tab"
+        [class.on]="filter() === 'unread'"
+        [attr.aria-pressed]="filter() === 'unread'"
+        (click)="filter.set('unread')"
+      >
+        {{ i18n.text('Não lidas', 'Unread') }}
+        <span class="nb-count">{{ unreadCount() }}</span>
+      </button>
+    </div>
+
+    <div class="nb-list">
+      @for (item of visibleItems(); track item.id) {
+        <button type="button" class="nb-item" [class.unread]="isUnread(item.id)" (click)="activate(item)">
+          <div class="nb-row1">
+            <span class="cs-badge" [class]="'cs-badge cs-badge-' + item.severity">{{ severityLabel(item.severity) }}</span>
+            <span class="nb-date">{{ relativeDate(item.date) }}</span>
+          </div>
+          <div class="nb-ititle">
+            @if (isUnread(item.id)) {
+              <span class="nb-udot" aria-hidden="true"></span>
+              <span class="nb-sr">{{ i18n.text('Não lida:', 'Unread:') }}</span>
+            }
+            <span>{{ i18n.pick(item.title) }}</span>
+          </div>
+          <div class="nb-idesc">{{ i18n.pick(item.description) }}</div>
+          @if (item.pinned) {
+            <div class="nb-pin">{{ i18n.text('Fixada', 'Pinned') }}</div>
+          }
+        </button>
+      } @empty {
+        <div class="nb-empty">
+          {{ i18n.text('Nenhuma notificação não lida.', 'No unread notifications.') }}
+        </div>
+      }
+    </div>
+  </div>
+}

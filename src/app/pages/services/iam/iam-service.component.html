@@ -1,0 +1,198 @@
+<section class="iam-page">
+  <header class="cs-page-header">
+    <div>
+      <p class="iam-eyebrow">{{ state.terms().iamEyebrow(profile.shortName) }}</p>
+      <h1 class="cs-page-title">
+        {{ profile.name }}
+        <span class="iam-role-sep">&middot;</span>
+        <span class="iam-role-accent">{{ i18n.pick(profile.roleTitle) }}</span>
+      </h1>
+      <div class="iam-arn-row">
+        <span class="iam-arn-label">{{ state.terms().idLabel }}</span>
+        <code class="cs-arn">{{ iamArn }}</code>
+        <button
+          type="button"
+          class="cs-btn cs-btn-sm"
+          (click)="copyArn()"
+        >
+          {{ copiedId() === 'arn' ? i18n.text('Copiado!', 'Copied!') : i18n.pick(state.terms().copyIdLabel) }}
+        </button>
+      </div>
+    </div>
+
+    <div class="iam-header-badges">
+      <span class="cs-badge cs-badge-success">
+        <span class="iam-status-dot" aria-hidden="true"></span>
+        {{ i18n.pick(profile.availability) }}
+      </span>
+    </div>
+  </header>
+
+  <article class="cs-panel">
+    <div class="cs-panel-header">
+      <span>{{ i18n.text('Resumo da Identidade & Perfil', 'Identity & Profile Summary') }}</span>
+      <span class="cs-badge cs-badge-neutral">{{ i18n.pick(state.terms().accountLabel) }} ID: {{ state.accountValue() }}</span>
+    </div>
+
+    <div class="cs-panel-body iam-summary-body">
+      <p class="iam-summary-text">{{ i18n.pick(profile.summary) }}</p>
+
+      <div class="iam-meta-grid">
+        <div class="iam-meta-item">
+          <span class="iam-meta-label">{{ i18n.text('Localização', 'Location') }}</span>
+          <span class="iam-meta-value">{{ i18n.pick(profile.location) }}</span>
+        </div>
+
+        <div class="iam-meta-item">
+          <span class="iam-meta-label">{{ i18n.text('Formação Acadêmica', 'Education') }}</span>
+          <span class="iam-meta-value">
+            {{ i18n.pick(profile.education.degree) }} &mdash; {{ profile.education.institution }}
+          </span>
+          <span class="iam-meta-sub">
+            {{ i18n.text('Conclusão prevista', 'Expected graduation') }}: {{ profile.education.expectedGraduation }}
+          </span>
+        </div>
+
+        <div class="iam-meta-item">
+          <span class="iam-meta-label">{{ i18n.text('Idiomas', 'Languages') }}</span>
+          <div class="iam-lang-list">
+            @for (lang of profile.languages; track lang.name.en) {
+              <span class="iam-lang-entry">
+                <strong>{{ i18n.pick(lang.name) }}:</strong> {{ i18n.pick(lang.level) }}
+              </span>
+            }
+          </div>
+        </div>
+
+        <div class="iam-meta-item">
+          <span class="iam-meta-label">{{ i18n.text('Escopo de Permissões', 'Permissions Scope') }}</span>
+          <span class="iam-meta-value">
+            {{ skillGroups.length }} {{ i18n.text('políticas anexadas', 'attached policies') }}
+          </span>
+          <span class="iam-meta-sub">
+            {{ totalSkillsCount }} {{ i18n.text('competências técnicas mapeadas', 'mapped technical skills') }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <section class="cs-panel">
+    <div class="cs-panel-header">
+      <div class="iam-policies-title">
+        <span>{{ i18n.text('Políticas de Permissões (Competências)', 'Permissions Policies (Skills)') }}</span>
+        <span class="cs-badge cs-badge-info">{{ skillGroups.length }}</span>
+      </div>
+
+      <div class="iam-segmented" role="group" [attr.aria-label]="i18n.text('Modo de exibição das políticas', 'Policies display mode')">
+        <button
+          type="button"
+          class="iam-segment"
+          [class.is-active]="layout() === 'cards'"
+          [attr.aria-pressed]="layout() === 'cards'"
+          (click)="setLayout('cards')"
+        >
+          {{ i18n.text('Políticas', 'Policies') }}
+        </button>
+        <button
+          type="button"
+          class="iam-segment"
+          [class.is-active]="layout() === 'all'"
+          [attr.aria-pressed]="layout() === 'all'"
+          (click)="setLayout('all')"
+        >
+          {{ i18n.text('Todas (JSON)', 'All (JSON)') }}
+        </button>
+      </div>
+    </div>
+
+    <div class="cs-panel-body">
+      @if (layout() === 'cards') {
+        <div class="cs-grid-2">
+          @for (group of skillGroups; track group.id) {
+            @let rendered = renderedPolicies()[group.id];
+            <article
+              class="iam-policy-card"
+              [id]="'policy-' + group.id"
+              [class.is-highlighted]="highlightedPolicyId() === group.id"
+            >
+              <header class="iam-policy-head">
+                <div>
+                  <h2 class="iam-policy-name">{{ group.policyName }}</h2>
+                  <p class="iam-policy-subtitle">
+                    {{ i18n.pick(group.title) }} &middot; {{ group.items.length }} {{ i18n.text('ações', 'actions') }}
+                  </p>
+                </div>
+
+                <div class="iam-policy-actions">
+                  <span class="cs-badge cs-badge-success">{{ group.effect }}</span>
+                  <div class="iam-segmented iam-segmented-sm" role="group" [attr.aria-label]="i18n.text('Visualização da política ', 'Policy view ') + group.policyName">
+                    <button
+                      type="button"
+                      class="iam-segment"
+                      [class.is-active]="viewOf(group.id) === 'visual'"
+                      [attr.aria-pressed]="viewOf(group.id) === 'visual'"
+                      (click)="setPolicyView(group.id, 'visual')"
+                    >
+                      Visual
+                    </button>
+                    <button
+                      type="button"
+                      class="iam-segment"
+                      [class.is-active]="viewOf(group.id) === 'json'"
+                      [attr.aria-pressed]="viewOf(group.id) === 'json'"
+                      (click)="setPolicyView(group.id, 'json')"
+                    >
+                      JSON
+                    </button>
+                  </div>
+                </div>
+              </header>
+
+              @if (viewOf(group.id) === 'visual') {
+                <div class="iam-tag-list">
+                  @for (skill of group.items; track skill) {
+                    <span class="cs-tag">{{ skill }}</span>
+                  }
+                </div>
+              } @else {
+                <ng-container
+                  [ngTemplateOutlet]="jsonBlock"
+                  [ngTemplateOutletContext]="{ rendered: rendered, key: group.id }"
+                />
+              }
+            </article>
+          }
+        </div>
+      } @else {
+        <div class="iam-all-json">
+          <p class="iam-all-caption">
+            {{ i18n.text('Todas as', 'All') }} {{ skillGroups.length }}
+            {{ i18n.text('políticas em um único documento', 'policies in a single document') }}
+          </p>
+          <ng-container
+            [ngTemplateOutlet]="jsonBlock"
+            [ngTemplateOutletContext]="{ rendered: renderedAll(), key: 'all' }"
+          />
+        </div>
+      }
+    </div>
+  </section>
+</section>
+
+<ng-template #jsonBlock let-rendered="rendered" let-key="key">
+  <div class="iam-json-panel">
+    <div class="iam-json-toolbar">
+      <span class="iam-json-filename">{{ rendered.filename }}</span>
+      <div class="iam-json-buttons">
+        <button type="button" class="cs-btn cs-btn-sm" (click)="copyJson(key, rendered)">
+          {{ copiedId() === key ? i18n.text('Copiado!', 'Copied!') : i18n.text('Copiar', 'Copy') }}
+        </button>
+        <button type="button" class="cs-btn cs-btn-sm" (click)="downloadJson(rendered)">
+          {{ i18n.text('Baixar .json', 'Download .json') }}
+        </button>
+      </div>
+    </div>
+    <pre class="iam-json-block" tabindex="0" [attr.aria-label]="rendered.filename"><code class="iam-json-code-block" [innerHTML]="rendered.html"></code></pre>
+  </div>
+</ng-template>

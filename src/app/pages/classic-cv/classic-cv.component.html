@@ -1,0 +1,131 @@
+<section class="classic-cv-page">
+  <div class="cv-toolbar no-print">
+    <div class="cv-toolbar-left">
+      <a class="cs-btn cs-btn-primary" href="arthur-smiths-primo-cv.pdf" download="Arthur-Smiths-Primo-CV.pdf">
+        {{ i18n.text('Baixar CV (PDF)', 'Download CV (PDF)') }}
+      </a>
+      <button type="button" class="cs-btn" (click)="printCv()">
+        {{ i18n.text('Imprimir', 'Print') }}
+      </button>
+      <button type="button" class="cs-btn" (click)="backToConsole()">
+        {{ i18n.text('← Voltar ao Cloud Console', '← Back to Cloud Console') }}
+      </button>
+    </div>
+
+    <button type="button" class="cs-btn cs-btn-sm" (click)="state.toggleLanguage()">
+      {{ state.lang() === 'pt' ? 'PT → EN' : 'EN → PT' }}
+    </button>
+  </div>
+
+  <article class="cv-sheet">
+    <header class="cv-header">
+      <h1>{{ profile.name }}</h1>
+      <p class="cv-headline">{{ i18n.pick(profile.headline) }}</p>
+      <p class="cv-location">{{ i18n.pick(profile.location) }}</p>
+
+      <ul class="cv-contacts">
+        @for (contact of contactLinks; track contact.id) {
+          <li>
+            <span class="cv-contact-label">{{ i18n.pick(contact.label) }}:</span>
+            <a
+              [href]="contact.href"
+              [attr.target]="contact.href.startsWith('http') ? '_blank' : null"
+              [attr.rel]="contact.href.startsWith('http') ? 'noopener noreferrer' : null"
+            >
+              {{ contact.value }}
+            </a>
+          </li>
+        }
+      </ul>
+    </header>
+
+    <section class="cv-section">
+      <h2>{{ i18n.text('Resumo Profissional', 'Professional Summary') }}</h2>
+      <p class="cv-summary">{{ i18n.pick(profile.summary) }}</p>
+    </section>
+
+    <section class="cv-section">
+      <h2>{{ i18n.text('Experiência Profissional', 'Professional Experience') }}</h2>
+      @for (exp of experiences; track exp.id) {
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <div>
+              <h3>{{ i18n.pick(exp.role) }}</h3>
+              <p class="cv-entry-org">{{ exp.company }} · {{ exp.location }}</p>
+            </div>
+            <span class="cv-period">{{ i18n.pick(exp.period) }}</span>
+          </div>
+          <ul class="cv-bullets">
+            @for (bullet of i18n.pick(exp.bullets); track $index) {
+              <li>{{ bullet }}</li>
+            }
+          </ul>
+          <p class="cv-stack-line">
+            <strong>Stack:</strong> {{ exp.stack.join(' · ') }}
+          </p>
+        </div>
+      }
+    </section>
+
+    <section class="cv-section">
+      <h2>{{ i18n.text('Projetos em Destaque', 'Selected Projects') }}</h2>
+      @for (project of projects; track project.id) {
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <div>
+              <h3>{{ i18n.pick(project.name) }}</h3>
+              <a
+                class="cv-repo-link"
+                [href]="project.repoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ project.repoUrl }}
+              </a>
+            </div>
+            <span class="cv-period">{{ project.badge }}</span>
+          </div>
+          <p class="cv-project-desc">{{ i18n.pick(project.description) }}</p>
+          <p class="cv-stack-line">
+            <strong>Stack:</strong> {{ project.stack.join(' · ') }}
+          </p>
+        </div>
+      }
+    </section>
+
+    <section class="cv-section">
+      <h2>{{ i18n.text('Competências Técnicas', 'Technical Skills') }}</h2>
+      <div class="cv-skills-list">
+        @for (group of skillGroups; track group.id) {
+          <div class="cv-skill-row">
+            <strong>{{ i18n.pick(group.title) }}:</strong>
+            <span>{{ group.items.join(' · ') }}</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="cv-section cv-two-col">
+      <div>
+        <h2>{{ i18n.text('Formação Acadêmica', 'Education') }}</h2>
+        <p class="cv-edu-degree">{{ i18n.pick(profile.education.degree) }}</p>
+        <p class="cv-edu-meta">
+          {{ profile.education.institution }} ·
+          {{ i18n.text('Previsão de conclusão', 'Expected graduation') }}:
+          {{ profile.education.expectedGraduation }}
+        </p>
+      </div>
+
+      <div>
+        <h2>{{ i18n.text('Idiomas', 'Languages') }}</h2>
+        <ul class="cv-lang-list">
+          @for (lang of profile.languages; track $index) {
+            <li>
+              <strong>{{ i18n.pick(lang.name) }}:</strong> {{ i18n.pick(lang.level) }}
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  </article>
+</section>

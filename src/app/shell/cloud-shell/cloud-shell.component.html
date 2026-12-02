@@ -1,0 +1,88 @@
+@if (state.cloudShellOpen()) {
+  <section
+    class="cs-cloudshell no-print"
+    [class.is-tall]="isTall()"
+    role="region"
+    [attr.aria-label]="state.terms().shellName"
+    (keydown.escape)="closeShell()"
+  >
+    <header class="cs-cloudshell__header">
+      <div class="cs-cloudshell__title">
+        <span class="cs-cloudshell__dot" aria-hidden="true"></span>
+        <span>{{ bannerTitle() }}</span>
+      </div>
+
+      <div class="cs-cloudshell__actions">
+        <button
+          type="button"
+          class="cs-cloudshell__btn"
+          (click)="toggleHeight()"
+          [attr.aria-label]="isTall() ? i18n.text('Altura compacta', 'Compact height') : i18n.text('Expandir altura', 'Expand height')"
+        >
+          {{ isTall() ? i18n.text('Compacto', 'Compact') : i18n.text('Expandir', 'Tall') }}
+        </button>
+
+        <button
+          type="button"
+          class="cs-cloudshell__btn"
+          (click)="clearTerminal()"
+        >
+          {{ i18n.text('Limpar', 'Clear') }}
+        </button>
+
+        <button
+          type="button"
+          class="cs-cloudshell__btn cs-cloudshell__btn--close"
+          (click)="closeShell()"
+          [attr.aria-label]="i18n.text('Fechar CloudShell', 'Close CloudShell')"
+        >
+          {{ i18n.text('Fechar', 'Close') }} ✕
+        </button>
+      </div>
+    </header>
+
+    <div
+      #outputArea
+      class="cs-cloudshell__output"
+      role="log"
+      aria-live="polite"
+      [attr.aria-label]="i18n.text('Saída do terminal', 'Terminal output')"
+      (click)="focusInput()"
+    >
+      @for (line of lines(); track line.id) {
+        <pre class="cs-cloudshell__line cs-cloudshell__line--{{ line.kind }}">@for (seg of line.segs; track $index) {@if (seg.href) {<a class="cs-seg cs-seg--link" [href]="seg.href" [attr.target]="isExternal(seg) ? '_blank' : null" [attr.rel]="isExternal(seg) ? 'noopener noreferrer' : null" (click)="$event.stopPropagation()">{{ seg.t }}</a>} @else {<span [class]="seg.c ? 'cs-seg cs-seg--' + seg.c : null">{{ seg.t }}</span>}}</pre>
+      }
+    </div>
+
+    <div class="cs-cloudshell__chips" role="group" [attr.aria-label]="i18n.text('Comandos rápidos', 'Quick commands')">
+      @for (cmd of quickCommands(); track cmd) {
+        <button
+          type="button"
+          class="cs-cloudshell__chip"
+          (click)="runCommand(cmd)"
+        >
+          {{ cmd }}
+        </button>
+      }
+    </div>
+
+    <div class="cs-cloudshell__prompt-row" (click)="focusInput()">
+      <span class="cs-cloudshell__prompt">{{ prompt() }}</span>
+      <label class="cs-sr-only" for="cs-cmd-input">{{ i18n.text('Linha de comando do CloudShell', 'CloudShell command input') }}</label>
+      <input
+        #cmdInput
+        id="cs-cmd-input"
+        type="text"
+        class="cs-cloudshell__input"
+        [value]="commandInput()"
+        (input)="onInput($event)"
+        (keydown)="onKeyDown($event)"
+        [placeholder]="i18n.text('Digite um comando (help, Tab completa)...', 'Type a command (help, Tab completes)...')"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        [readOnly]="busy()"
+      />
+    </div>
+  </section>
+}

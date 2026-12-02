@@ -1,0 +1,88 @@
+.sns-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.sns-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.sns-card-header {
+  padding: 12px 16px;
+}
+
+.sns-card-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sns-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sns-endpoint-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--cs-text-primary);
+  word-break: break-word;
+}
+
+.sns-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.is-copied {
+  color: var(--cs-success);
+  border-color: var(--cs-success);
+}
+
+.sns-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sns-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sns-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sns-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cs-text-secondary);
+}
+
+.sns-textarea {
+  resize: vertical;
+  min-height: 96px;
+}
+
+.sns-form-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.is-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

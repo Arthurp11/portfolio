@@ -1,0 +1,79 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: var(--cs-bg-canvas);
+  color: var(--cs-text-primary);
+}
+
+.cs-console-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.cs-console-body {
+  display: flex;
+  align-items: stretch;
+  min-height: calc(100vh - var(--cs-topbar-h));
+}
+
+.cs-console-col {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cs-console-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: var(--cs-bg-canvas);
+  transition: padding-bottom 0.18s ease;
+
+  &.has-cloudshell {
+    padding-bottom: 320px;
+  }
+}
+
+.cs-console-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+@media (max-width: 899px) {
+  .cs-console-content {
+    padding: 16px;
+  }
+}
+
+@media print {
+  .cs-console-main,
+  .cs-console-main.has-cloudshell {
+    padding-bottom: 0;
+  }
+}
+
+/* Azure breadcrumb bar */
+.cs-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 24px;
+  background: var(--cs-bg-surface);
+  border-bottom: 1px solid var(--cs-border);
+  font: 400 0.78rem/1 var(--cs-font-sans);
+  color: var(--cs-text-secondary);
+
+  a { color: var(--cs-accent); text-decoration: none; &:hover { text-decoration: underline; } &:focus-visible { outline: 1px solid var(--cs-accent); outline-offset: 2px; } }
+  .bc-sep { opacity: 0.7; }
+  .bc-cur { color: var(--cs-text-primary); font-weight: 600; }
+}
+
+@media (max-width: 899px) {
+  .cs-breadcrumb { padding: 0 16px; }
+}
+
+/* Google Cloud: content sits on a light canvas with rounded cards */
+:host-context([data-provider='gcp']) .cs-console-content { padding-top: 28px; }

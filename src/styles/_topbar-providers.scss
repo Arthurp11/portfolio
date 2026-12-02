@@ -1,0 +1,223 @@
+// Azure / Google Cloud top bar chrome (global so it can restyle the notifications bell too).
+
+/* ---------- shared by the Azure and Google Cloud bars ---------- */
+.cs-topbar .t-ib {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: var(--cs-topbar-h);
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: 600 0.8rem/1 var(--cs-font-sans);
+  &:hover, &.on { background: var(--cs-header-hover); }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+  .t-k { font-size: 0.72rem; }
+}
+.cs-topbar .t-ham { height: var(--cs-topbar-h); }
+.cs-topbar .t-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font: 600 0.72rem/1 var(--cs-font-sans);
+  letter-spacing: 0.02em;
+}
+.cs-topbar .cs-panel.t-prefs { right: 0; left: auto; min-width: 250px; padding: 6px; }
+.cs-topbar .t-static { cursor: default; &:hover { background: none; } }
+.cs-topbar .t-prefs .t-show-sm { display: none; }
+.t-prefs .t-isub { margin-left: 12px; max-width: 150px; }
+
+/* ---------- Azure portal ---------- */
+.cs-topbar[data-prov='azure'] {
+  padding: 0 0 0 0;
+  gap: 8px;
+  border-bottom: 1px solid var(--cs-header-border);
+  font-family: var(--cs-font-sans);
+
+  .t-row { gap: 0; }
+  .t-az-left { align-self: stretch; }
+  .t-ham { width: 44px; border-radius: 0; }
+  .t-btn { border-radius: 0; height: var(--cs-topbar-h); border: 0; }
+  .t-az-brand { padding: 0 10px 0 4px; height: var(--cs-topbar-h); border-radius: 0; color: #fff; }
+  .t-btxt-strong { font-size: 0.95rem; font-weight: 600; letter-spacing: 0; }
+  .t-ctr { flex: 1 1 640px; max-width: 640px; margin: 0 auto; }
+  .t-in {
+    height: 28px;
+    padding: 0 30px 0 32px;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    background: var(--cs-header-input);
+    color: #fff;
+    font-size: 0.82rem;
+    &::placeholder { color: #ffffffd9; }
+    &:focus { border-color: var(--cs-accent); box-shadow: 0 0 0 1px var(--cs-accent); }
+  }
+  .t-ico { left: 10px; color: #fff; }
+  .t-kbd { border: 0; color: #ffffffb3; font-size: 0.7rem; }
+  .t-ctr:focus-within .t-kbd { display: none; }
+  .t-az-right { align-self: stretch; padding-right: 4px; }
+  .t-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--cs-topbar-h);
+    padding: 0 8px 0 10px;
+    text-align: right;
+    &:hover { background: var(--cs-header-hover); }
+  }
+  .t-user-txt { display: flex; flex-direction: column; gap: 1px; line-height: 1.1; }
+  .t-user-name { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.02em; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .t-user-dir { font-size: 0.6rem; opacity: 0.8; letter-spacing: 0.04em; }
+  .t-avatar { background: #ffffff33; border: 1px solid #ffffff59; }
+  .t-pop { border-radius: 2px; box-shadow: 0 6.4px 14.4px #00000033, 0 1.2px 3.6px #0000002e; top: 100%; }
+  .t-drop { top: calc(100% + 2px); }
+  .t-it { font-weight: 400; }
+  app-notifications-bell .nb-btn {
+    height: var(--cs-topbar-h);
+    width: 40px;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    &:hover, &.on { background: var(--cs-header-hover); color: inherit; }
+  }
+  // the button is as tall as the bar: keep the unread badge inside the viewport
+  app-notifications-bell .nb-badge { top: 4px; right: 4px; }
+}
+[data-theme='light'] .cs-topbar[data-prov='azure'] .t-ctr:focus-within {
+  .t-in { background: #fff; color: #323130; }
+  .t-in::placeholder { color: #605e5c; }
+  .t-ico { color: #605e5c; }
+}
+[data-theme='dark'] .cs-topbar[data-prov='azure'] {
+  background: #1b1a19;
+  .t-in { background: #3b3a39; }
+  .t-avatar { background: #0078d4; border-color: #0078d4; }
+}
+
+/* ---------- Google Cloud console ---------- */
+.cs-topbar[data-prov='gcp'] {
+  padding: 0 8px 0 4px;
+  gap: 8px;
+  box-shadow: 0 1px 2px #3c40434d, 0 1px 3px 1px #3c404326;
+  border-bottom-color: transparent;
+  font-family: var(--cs-font-sans);
+
+  .t-row { gap: 2px; }
+  .t-ib { width: 40px; height: 40px; border-radius: 50%; }
+  .t-ham { width: 40px; height: 40px; border-radius: 50%; border: 0; padding: 0; justify-content: center; }
+  .t-gc-left { gap: 4px; }
+  .t-gc-brand { padding: 0 8px 0 2px; height: 40px; gap: 8px; color: var(--cs-text-secondary); }
+  .t-gc-name { font: 400 1.18rem/1 var(--cs-font-sans); letter-spacing: -0.01em; b { font-weight: 500; } }
+  .t-proj {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    max-width: 260px;
+    padding: 0 12px 0 10px;
+    color: var(--cs-text-primary);
+    background: none;
+    border: 1px solid var(--cs-header-border);
+    border-radius: 18px;
+    font: 500 0.82rem/1 var(--cs-font-sans);
+    cursor: pointer;
+    &:hover, &.on { background: var(--cs-header-hover); }
+    &:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: 2px; }
+  }
+  .t-proj-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .t-projmenu { left: 0; min-width: 280px; padding: 8px; }
+  .t-ctr { flex: 1 1 520px; max-width: 720px; margin: 0 auto; }
+  .t-in {
+    height: 42px;
+    padding: 0 112px 0 46px;
+    border: 1px solid transparent;
+    border-radius: 24px;
+    background: var(--cs-header-input);
+    color: var(--cs-text-primary);
+    font-size: 0.95rem;
+    &:focus { background: var(--cs-bg-surface); border-color: transparent; box-shadow: 0 1px 6px #20212447; }
+  }
+  .t-ico { left: 17px; width: 16px; height: 16px; }
+  .t-gc-sbtn {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    bottom: 4px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--cs-brand);
+    color: var(--cs-brand-contrast);
+    font: 500 0.82rem/1 var(--cs-font-sans);
+    cursor: pointer;
+    &:hover { filter: brightness(1.08); }
+  }
+  .t-avatar { width: 32px; height: 32px; margin: 0 4px 0 6px; background: var(--cs-brand); color: var(--cs-brand-contrast); font-size: 0.78rem; }
+  .t-pop { box-shadow: 0 2px 6px 2px #3c404326, 0 1px 2px #3c40434d; top: calc(100% + 4px); border-color: transparent; }
+  .t-item { border-radius: 8px; padding: 8px 12px; }
+  .t-item.sel { background: color-mix(in srgb, var(--cs-accent) 14%, transparent); color: var(--cs-accent); }
+  .t-drop { top: calc(100% + 6px); border-radius: 16px; }
+  app-notifications-bell .nb-btn {
+    width: 40px;
+    height: 40px;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    &:hover, &.on { background: var(--cs-header-hover); color: inherit; }
+  }
+}
+
+@media (max-width: 899px) {
+  .cs-topbar .t-hide-sm { display: none !important; }
+  .cs-topbar .t-prefs .t-show-sm { display: flex; }
+  // leave room for the search field (Enter still submits)
+  .cs-topbar[data-prov='gcp'] .t-proj { max-width: 170px; }
+  .cs-topbar[data-prov='gcp'] .t-gc-sbtn { display: none; }
+  .cs-topbar[data-prov='gcp'] .t-in { padding-right: 16px; }
+}
+
+/* narrow screens: the search field collapses to an icon that expands over the bar on focus */
+@media (max-width: 699px) {
+  .cs-topbar[data-prov='azure'],
+  .cs-topbar[data-prov='gcp'] {
+    gap: 0;
+    .t-ctr { flex: 0 0 40px; max-width: 40px; margin: 0 0 0 auto; }
+    .t-in { width: 40px; padding: 0; color: transparent; cursor: pointer; background: none; border-color: transparent; &::placeholder { color: transparent; } }
+    .t-ico { left: 12px; width: 16px; height: 16px; color: inherit; }
+    .t-kbd, .t-gc-sbtn, .t-user-txt, .t-gc-name, .t-az-ms { display: none; }
+    .t-proj { max-width: 130px; }
+    .t-ctr:focus-within {
+      position: fixed;
+      z-index: 70;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: var(--cs-topbar-h);
+      max-width: none;
+      padding: 0 8px;
+      align-items: center;
+      background: var(--cs-bg-header);
+      .t-in { width: 100%; height: 32px; padding: 0 14px 0 34px; color: var(--cs-text-primary); background: var(--cs-bg-surface); cursor: text; &::placeholder { color: var(--cs-text-secondary); } }
+      .t-ico { left: 20px; color: var(--cs-text-secondary); }
+      .t-drop { left: 8px; right: 8px; }
+    }
+  }
+  .cs-topbar[data-prov='gcp'] .t-ctr:focus-within .t-in { height: 40px; border-radius: 20px; padding-left: 40px; }
+  .cs-topbar[data-prov='gcp'] .t-ctr:focus-within .t-ico { left: 24px; }
+  // keep the ⋮ menu (provider / theme / language) on screen
+  .cs-topbar[data-prov='gcp'] .t-avatar { display: none; }
+}
+@media (max-width: 519px) {
+  .cs-topbar[data-prov='gcp'] .t-gc-left > .t-rel { display: none; }
+}

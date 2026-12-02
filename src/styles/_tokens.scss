@@ -1,0 +1,186 @@
+// Cloudscape-style design tokens: one palette per provider (aws | azure | gcp) x theme (dark | light).
+// Shape/typography tokens are per provider; colors are per provider + theme.
+
+:root,
+[data-provider='aws'] {
+  --cs-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --cs-font-mono: 'JetBrains Mono', monospace;
+  --cs-radius: 8px;
+  --cs-radius-sm: 4px;
+  --cs-topbar-h: 48px;
+}
+
+[data-provider='azure'] {
+  --cs-font-sans: 'Segoe UI', 'Segoe UI Web (West European)', -apple-system, BlinkMacSystemFont, Roboto, 'Helvetica Neue', sans-serif;
+  --cs-font-mono: 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+  --cs-radius: 2px;
+  --cs-radius-sm: 2px;
+  --cs-topbar-h: 40px;
+}
+
+[data-provider='gcp'] {
+  --cs-font-sans: 'Google Sans', 'Google Sans Text', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --cs-font-mono: 'Roboto Mono', 'JetBrains Mono', monospace;
+  --cs-radius: 12px;
+  --cs-radius-sm: 8px;
+  --cs-topbar-h: 56px;
+}
+
+:root,
+[data-provider='aws'][data-theme='dark'] {
+  --cs-bg-canvas: #0f141a;
+  --cs-bg-surface: #161d26;
+  --cs-bg-surface-alt: #1c2633;
+  --cs-bg-header: #232f3e;
+  --cs-header-text: #ffffff;
+  --cs-header-border: #3b4b60;
+  --cs-border: #2a3647;
+  --cs-border-strong: #3b4b60;
+  --cs-text-primary: #eaeded;
+  --cs-text-secondary: #9ba7b6;
+  --cs-accent: #539fe5;
+  --cs-accent-hover: #74b4f0;
+  --cs-brand: #ff9900;
+  --cs-brand-contrast: #0f141a;
+  --cs-success: #3fb950;
+  --cs-warning: #ff9900;
+  --cs-info: #6cb0f0;
+  --cs-header-hover: #ffffff1a;
+  --cs-header-input: #ffffff14;
+  --cs-header-input-focus: #ffffff21;
+}
+
+[data-provider='aws'][data-theme='light'] {
+  --cs-bg-canvas: #f2f3f3;
+  --cs-bg-surface: #ffffff;
+  --cs-bg-surface-alt: #f8f9fa;
+  --cs-bg-header: #232f3e;
+  --cs-header-text: #ffffff;
+  --cs-header-border: #3b4b60;
+  --cs-border: #d5dbdb;
+  --cs-border-strong: #9ba7b6;
+  --cs-text-primary: #16191f;
+  --cs-text-secondary: #545b64;
+  --cs-accent: #0972d3;
+  --cs-accent-hover: #033160;
+  --cs-brand: #ec7211;
+  --cs-brand-contrast: #0f141a;
+  --cs-success: #037f0c;
+  --cs-warning: #8d6605;
+  --cs-info: #0972d3;
+  --cs-header-hover: #ffffff1a;
+  --cs-header-input: #ffffff14;
+  --cs-header-input-focus: #ffffff21;
+}
+
+[data-provider='azure'][data-theme='dark'] {
+  --cs-bg-canvas: #1b1a19;
+  --cs-bg-surface: #252423;
+  --cs-bg-surface-alt: #2d2c2b;
+  --cs-bg-header: #1b1a19;
+  --cs-header-text: #ffffff;
+  --cs-header-border: #3b3a39;
+  --cs-border: #3b3a39;
+  --cs-border-strong: #605e5c;
+  --cs-text-primary: #f3f2f1;
+  --cs-text-secondary: #a19f9d;
+  --cs-accent: #4cc2ff;
+  --cs-accent-hover: #8ad4ff;
+  --cs-brand: #0078d4;
+  --cs-brand-contrast: #ffffff;
+  --cs-success: #6ccb5f;
+  --cs-warning: #fce100;
+  --cs-info: #4cc2ff;
+  --cs-header-hover: #ffffff1a;
+  --cs-header-input: #ffffff14;
+  --cs-header-input-focus: #ffffff21;
+}
+
+[data-provider='azure'][data-theme='light'] {
+  --cs-bg-canvas: #f3f2f1;
+  --cs-bg-surface: #ffffff;
+  --cs-bg-surface-alt: #faf9f8;
+  --cs-bg-header: #0078d4;
+  --cs-header-text: #ffffff;
+  --cs-header-border: #ffffff40;
+  --cs-border: #e1dfdd;
+  --cs-border-strong: #8a8886;
+  --cs-text-primary: #201f1e;
+  --cs-text-secondary: #605e5c;
+  --cs-accent: #0078d4;
+  --cs-accent-hover: #005a9e;
+  --cs-brand: #0078d4;
+  --cs-brand-contrast: #ffffff;
+  --cs-success: #107c10;
+  --cs-warning: #8a6d00;
+  --cs-info: #0078d4;
+  --cs-header-hover: #ffffff26;
+  --cs-header-input: #ffffff2e;
+  --cs-header-input-focus: #ffffff;
+}
+
+[data-provider='gcp'][data-theme='dark'] {
+  --cs-bg-canvas: #202124;
+  --cs-bg-surface: #292a2d;
+  --cs-bg-surface-alt: #303134;
+  --cs-bg-header: #202124;
+  --cs-header-text: #e8eaed;
+  --cs-header-border: #3c4043;
+  --cs-border: #3c4043;
+  --cs-border-strong: #5f6368;
+  --cs-text-primary: #e8eaed;
+  --cs-text-secondary: #9aa0a6;
+  --cs-accent: #8ab4f8;
+  --cs-accent-hover: #aecbfa;
+  --cs-brand: #8ab4f8;
+  --cs-brand-contrast: #202124;
+  --cs-success: #81c995;
+  --cs-warning: #fdd663;
+  --cs-info: #8ab4f8;
+  --cs-header-hover: #ffffff1a;
+  --cs-header-input: #ffffff14;
+  --cs-header-input-focus: #ffffff21;
+}
+
+[data-provider='gcp'][data-theme='light'] {
+  --cs-bg-canvas: #f8f9fa;
+  --cs-bg-surface: #ffffff;
+  --cs-bg-surface-alt: #f1f3f4;
+  --cs-bg-header: #ffffff;
+  --cs-header-text: #3c4043;
+  --cs-header-border: #dadce0;
+  --cs-border: #dadce0;
+  --cs-border-strong: #9aa0a6;
+  --cs-text-primary: #202124;
+  --cs-text-secondary: #5f6368;
+  --cs-accent: #1a73e8;
+  --cs-accent-hover: #174ea6;
+  --cs-brand: #1a73e8;
+  --cs-brand-contrast: #ffffff;
+  --cs-success: #188038;
+  --cs-warning: #b06000;
+  --cs-info: #1a73e8;
+  --cs-header-hover: #3c40430f;
+  --cs-header-input: #f1f3f4;
+  --cs-header-input-focus: #e8eaed;
+}
+
+// Smooth provider/theme switching
+body,
+.cs-topbar,
+.cs-sidebar,
+.cs-panel,
+.cs-btn,
+.cs-table,
+.cs-badge,
+.cs-tag {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+// AWS top bar wraps into two rows on phones (see top-nav-bar.component.scss)
+@media (max-width: 700px) {
+  html[data-provider='aws'][data-theme] { --cs-topbar-h: 84px; }
+}

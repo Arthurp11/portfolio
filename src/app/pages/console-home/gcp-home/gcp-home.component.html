@@ -1,0 +1,187 @@
+<section class="gcp">
+  <header class="gcp-header">
+    <h1>{{ i18n.text('Bem-vindo', 'Welcome') }}</h1>
+    <p class="sub">
+      {{ i18n.text('Você está trabalhando no projeto', "You're working in project") }}
+      <strong>{{ profile.gcpProjectId }}</strong>
+    </p>
+    <div class="chips">
+      <span class="chip"><span class="k">{{ i18n.text('ID do projeto', 'Project ID') }}</span> {{ profile.gcpProjectId }}</span>
+      <span class="chip"><span class="k">{{ i18n.text('Número do projeto', 'Project number') }}</span> {{ projectNumber }}</span>
+      <span class="chip"><span class="k">{{ i18n.text('Região', 'Region') }}</span> {{ state.activeRegion() }}</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    @for (t of tabs; track t.id) {
+      <button
+        type="button"
+        role="tab"
+        class="tab"
+        [class.active]="tab() === t.id"
+        [attr.aria-selected]="tab() === t.id"
+        (click)="tab.set(t.id)"
+      >
+        {{ i18n.text(t.pt, t.en) }}
+      </button>
+    }
+  </nav>
+
+  @if (tab() === 'dashboard') {
+    <h2 class="section-title">{{ i18n.text('Acesso rápido', 'Quick access') }}</h2>
+    <div class="quick-grid">
+      @for (svc of services; track svc.key; let i = $index) {
+        <a class="card quick" [routerLink]="svc.route">
+          <span class="round" [style.background]="iconColor(i)" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              @switch (svc.icon) {
+                @case ('shield') { <path d="M12 3l8 3v6c0 4.5-3.2 7.9-8 9-4.8-1.1-8-4.5-8-9V6z" /> }
+                @case ('zap') { <path d="M13 2L4 14h7l-1 8 9-12h-7z" /> }
+                @case ('database') { <ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /> }
+                @case ('activity') { <path d="M3 12h4l3-8 4 16 3-8h4" /> }
+                @case ('mail') { <rect x="3" y="5" width="18" height="14" rx="2" /><path d="M3 7l9 6 9-6" /> }
+                @case ('dollar') { <path d="M12 3v18M16 7.5c-.6-1.2-2-2-4-2-2.4 0-4 1.2-4 3s1.6 2.6 4 3 4 1.2 4 3-1.6 3-4 3c-2 0-3.4-.8-4-2" /> }
+                @default { <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /> }
+              }
+            </svg>
+          </span>
+          <span class="quick-text">
+            <span class="quick-name">{{ state.meta(svc).name }}</span>
+            <span class="quick-desc">{{ i18n.pick(state.meta(svc).description) }}</span>
+          </span>
+        </a>
+      }
+    </div>
+
+    <h2 class="section-title">{{ i18n.text('Painel', 'Dashboard') }}</h2>
+    <div class="dash-grid">
+      <article class="card panel">
+        <h3>{{ i18n.text('Informações do projeto', 'Project info') }}</h3>
+        <dl class="kv">
+          <dt>{{ i18n.text('Nome', 'Name') }}</dt><dd>{{ profile.name }}</dd>
+          <dt>{{ i18n.text('Função', 'Role') }}</dt><dd>{{ i18n.pick(profile.roleTitle) }}</dd>
+          <dt>{{ i18n.text('Local', 'Location') }}</dt><dd>{{ i18n.pick(profile.location) }}</dd>
+          <dt>{{ i18n.text('ID do projeto', 'Project ID') }}</dt><dd class="mono">{{ profile.gcpProjectId }}</dd>
+        </dl>
+        <a class="pill-link" routerLink="/services/iam">{{ i18n.text('Ir para configurações do projeto', 'Go to project settings') }}</a>
+      </article>
+
+      <article class="card panel">
+        <h3>{{ i18n.text('Recursos', 'Resources') }}</h3>
+        <ul class="plain">
+          @for (r of resources; track r.route) {
+            <li>
+              <a class="res-row" [routerLink]="r.route">
+                <span>{{ i18n.text(r.pt, r.en) }}</span>
+                <span class="count">{{ r.count }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </article>
+
+      <article class="card panel">
+        <h3>{{ i18n.text('Primeiros passos', 'Getting started') }}</h3>
+        <ul class="plain checklist">
+          <li><a routerLink="/cv"><span class="dot"></span>{{ i18n.text('Ver currículo', 'View resume') }}</a></li>
+          <li><button type="button" (click)="openShell()"><span class="dot"></span>{{ i18n.text('Abrir Cloud Shell', 'Open Cloud Shell') }}</button></li>
+          <li><a routerLink="/services/sns"><span class="dot"></span>{{ i18n.text('Contato via Pub/Sub', 'Contact via Pub/Sub') }}</a></li>
+          <li><a routerLink="/services/billing"><span class="dot"></span>{{ i18n.text('Verificar faturamento', 'Check billing') }}</a></li>
+          <li><a routerLink="/services/architecture"><span class="dot"></span>{{ i18n.text('Ver arquitetura', 'See architecture') }}</a></li>
+        </ul>
+      </article>
+
+      <article class="card panel wide">
+        <h3>{{ i18n.text('APIs e Monitoramento', 'APIs & Monitoring') }}</h3>
+        <div class="monitor">
+          <div class="chart-wrap">
+            <svg viewBox="0 0 300 120" class="chart" role="img" [attr.aria-label]="i18n.pick(selectedMetric().label)">
+              <line x1="10" y1="110" x2="290" y2="110" class="axis" />
+              <line x1="10" y1="65" x2="290" y2="65" class="grid" />
+              <line x1="10" y1="20" x2="290" y2="20" class="grid" />
+              <path [attr.d]="areaPath()" class="area" />
+              <path [attr.d]="linePath()" class="line" />
+              @for (p of chartPoints(); track $index) {
+                <circle [attr.cx]="p.x" [attr.cy]="p.y" r="3" class="pt" />
+              }
+            </svg>
+            <p class="note">
+              {{ i18n.pick(selectedMetric().label) }} ·
+              {{ i18n.text('ilustrativo', 'illustrative') }}
+            </p>
+          </div>
+          <ul class="plain metrics">
+            @for (m of metrics; track m.id) {
+              <li>
+                <button type="button" class="metric-row" [class.sel]="m.id === selectedMetricId()" (click)="selectedMetricId.set(m.id)">
+                  <span class="mv">{{ m.value }}</span>
+                  <span class="ml">{{ i18n.pick(m.label) }}</span>
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      </article>
+
+      <article class="card panel">
+        <h3>{{ i18n.text('Atividade', 'Activity') }}</h3>
+        <ol class="timeline">
+          @for (e of experiences; track e.id) {
+            <li>
+              <a [routerLink]="'/services/lambda'" [queryParams]="{ fn: e.id }">
+                <strong>{{ e.company }}</strong>
+                <span>{{ i18n.pick(e.role) }}</span>
+                <span class="when">{{ i18n.pick(e.period) }}</span>
+              </a>
+            </li>
+          }
+        </ol>
+      </article>
+
+      <article class="card panel wide">
+        <h3>{{ i18n.text('Projetos em destaque', 'Featured projects') }}</h3>
+        <ul class="plain projects">
+          @for (p of projects; track p.id) {
+            <li>
+              <div>
+                <strong>{{ i18n.pick(p.name) }}</strong>
+                <span class="mono bucket">{{ state.bucketId(p) }}</span>
+              </div>
+              <a class="pill-link" [href]="p.repoUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </li>
+          }
+        </ul>
+      </article>
+    </div>
+  }
+
+  @if (tab() === 'activity') {
+    <article class="card panel">
+      <h3>{{ i18n.text('Atividade', 'Activity') }}</h3>
+      <ol class="timeline big">
+        @for (e of experiences; track e.id) {
+          <li>
+            <a [routerLink]="'/services/lambda'" [queryParams]="{ fn: e.id }">
+              <strong>{{ e.company }}</strong>
+              <span>{{ i18n.pick(e.role) }} · <span class="mono">{{ state.functionName(e) }}</span></span>
+              <span class="when">{{ i18n.pick(e.period) }}</span>
+            </a>
+          </li>
+        }
+      </ol>
+    </article>
+  }
+
+  @if (tab() === 'recommendations') {
+    <article class="card panel reco">
+      <span class="round" style="background:#f9ab00" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 00-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0012 2z" /></svg>
+      </span>
+      <div>
+        <h3>{{ i18n.text('Recomendação: contrate o Arthur', 'Recommendation: hire Arthur') }}</h3>
+        <p>{{ i18n.text('Impacto estimado: alto', 'Estimated impact: high') }}</p>
+        <a class="pill-link primary" routerLink="/services/sns">{{ i18n.text('Entrar em contato', 'Get in touch') }}</a>
+      </div>
+    </article>
+  }
+</section>

@@ -1,0 +1,133 @@
+<section class="s3-page">
+  <header class="cs-page-header">
+    <div>
+      <h1 class="cs-page-title">{{ serviceMeta().name }}</h1>
+      <p class="cs-page-subtitle">{{ i18n.pick(serviceMeta().description) }}</p>
+    </div>
+    <span class="cs-arn">{{ serviceMeta().arnOrId }}</span>
+  </header>
+
+  @if (selectedProject(); as bucket) {
+    <article class="cs-panel s3-inspector" aria-live="polite">
+      <div class="cs-panel-header">
+        <div class="s3-inspector-title">
+          <span class="cs-badge cs-badge-info">{{ i18n.pick(state.terms().bucketSelected) }}</span>
+          <strong>{{ i18n.pick(bucket.name) }}</strong>
+        </div>
+        <div class="s3-inspector-actions">
+          <a
+            class="cs-btn cs-btn-primary cs-btn-sm"
+            [href]="bucket.repoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ i18n.text('Abrir repositório', 'Open repository') }} ↗
+          </a>
+          <button type="button" class="cs-btn cs-btn-sm" (click)="selectBucket(bucket.id)">
+            {{ i18n.text('Fechar', 'Clear') }}
+          </button>
+        </div>
+      </div>
+      <div class="cs-panel-body s3-inspector-body">
+        <div class="s3-kv">
+          <span class="s3-k">{{ state.terms().bucketUriLabel }}</span>
+          <code class="cs-arn">{{ bucketIdentifier(bucket) }}</code>
+        </div>
+        <p class="s3-desc">{{ i18n.pick(bucket.description) }}</p>
+        <p class="s3-arch">
+          <strong>{{ i18n.text('Arquitetura:', 'Architecture:') }}</strong>
+          {{ i18n.pick(bucket.architectureNote) }}
+        </p>
+        <div class="s3-tags">
+          @for (tech of bucket.stack; track tech) {
+            <span class="cs-tag">{{ tech }}</span>
+          }
+        </div>
+      </div>
+    </article>
+  }
+
+  <div class="cs-panel">
+    <div class="cs-panel-header">
+      <div class="s3-panel-title">
+        <span>{{ i18n.pick(state.terms().bucketsTitle) }}</span>
+        <span class="cs-badge cs-badge-neutral">
+          {{ filteredProjects().length }} / {{ projects.length }}
+        </span>
+      </div>
+
+      <div class="s3-tabs" role="tablist" [attr.aria-label]="i18n.text('Filtrar projetos por nuvem', 'Filter projects by cloud tag')">
+        @for (tab of filterTabs; track tab.key) {
+          <button
+            type="button"
+            role="tab"
+            class="s3-tab"
+            [class.is-active]="activeFilter() === tab.key"
+            [attr.aria-selected]="activeFilter() === tab.key"
+            (click)="setFilter(tab.key)"
+          >
+            <span>{{ i18n.text(tab.pt, tab.en) }}</span>
+            <span class="s3-tab-count">{{ countForFilter(tab.key) }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="s3-table-wrap">
+      <table class="cs-table">
+        <thead>
+          <tr>
+            <th>{{ i18n.pick(state.terms().bucketColumn) }}</th>
+            <th>{{ i18n.text('Categoria', 'Badge') }}</th>
+            <th>{{ i18n.text('Descrição & Arquitetura', 'Description & Architecture') }}</th>
+            <th>Stack</th>
+            <th>{{ i18n.text('Repositório', 'Repository') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (project of filteredProjects(); track project.id) {
+            <tr
+              class="s3-row"
+              [class.is-selected]="selectedBucketId() === project.id"
+              (click)="selectBucket(project.id)"
+            >
+              <td class="s3-col-bucket">
+                <div class="s3-project-name">{{ i18n.pick(project.name) }}</div>
+                <code class="cs-arn">{{ bucketIdentifier(project) }}</code>
+              </td>
+              <td class="s3-col-badge">
+                <span class="cs-badge cs-badge-success">{{ project.badge }}</span>
+              </td>
+              <td class="s3-col-desc">
+                <p class="s3-desc">{{ i18n.pick(project.description) }}</p>
+                <p class="s3-arch">
+                  <strong>{{ i18n.text('Nota técnica:', 'Architecture note:') }}</strong>
+                  {{ i18n.pick(project.architectureNote) }}
+                </p>
+              </td>
+              <td class="s3-col-stack">
+                <div class="s3-tags">
+                  @for (tech of project.stack; track tech) {
+                    <span class="cs-tag">{{ tech }}</span>
+                  }
+                </div>
+              </td>
+              <td class="s3-col-action">
+                <a
+                  class="cs-btn cs-btn-sm"
+                  [href]="project.repoUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  (click)="$event.stopPropagation()"
+                >
+                  GitHub ↗
+                </a>
+                <div class="s3-repo-name">{{ project.repoName }}</div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

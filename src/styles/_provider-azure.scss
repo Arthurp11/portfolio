@@ -1,0 +1,61 @@
+// Azure portal: flat, squared, thin borders, Fluent-like focus.
+[data-provider='azure'] {
+  .cs-panel {
+    border-radius: 2px;
+    box-shadow: none;
+  }
+
+  .cs-panel-header {
+    padding: 10px 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    background: var(--cs-bg-surface);
+  }
+
+  .cs-btn {
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 5px 14px;
+    background: var(--cs-bg-surface);
+    border-color: var(--cs-border-strong);
+
+    &:hover:not(:disabled) {
+      background: var(--cs-bg-surface-alt);
+      border-color: var(--cs-border-strong);
+    }
+
+    &:focus-visible {
+      outline: 1px solid var(--cs-text-primary);
+      outline-offset: 1px;
+    }
+  }
+
+  .cs-btn-primary,
+  .cs-btn-primary:hover:not(:disabled) {
+    background: #0078d4;
+    border-color: #0078d4;
+    color: #ffffff;
+    filter: none;
+  }
+
+  .cs-btn-primary:hover:not(:disabled) {
+    background: #106ebe;
+    border-color: #106ebe;
+  }
+
+  .cs-badge,
+  .cs-tag {
+    border-radius: 2px;
+  }
+
+  .cs-input,
+  .cs-select {
+    border-radius: 2px;
+  }
+
+  .cs-page-title {
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+}

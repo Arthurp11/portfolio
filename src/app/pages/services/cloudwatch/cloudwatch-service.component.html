@@ -1,0 +1,125 @@
+<section class="cw-page">
+  <header class="cs-page-header">
+    <div>
+      <h1 class="cs-page-title">{{ serviceMeta().name }}</h1>
+      <p class="cs-page-subtitle">{{ i18n.pick(serviceMeta().description) }}</p>
+    </div>
+    <span class="cs-arn">{{ serviceMeta().arnOrId }}</span>
+  </header>
+
+  <div class="cw-metrics-grid">
+    @for (metric of metrics; track metric.id) {
+      <article class="cs-panel cw-metric-card">
+        <div class="cs-panel-header cw-card-header">
+          <span class="cw-metric-label">{{ i18n.pick(metric.label) }}</span>
+          <span class="cs-badge cs-badge-success">{{ metric.trend }}</span>
+        </div>
+
+        <div class="cs-panel-body cw-card-body">
+          <div class="cw-value-row">
+            <strong class="cw-metric-value">{{ metric.value }}</strong>
+            <span class="cw-alarm-ok">OK</span>
+          </div>
+
+          <svg
+            class="cw-chart"
+            viewBox="0 0 180 64"
+            role="img"
+            [attr.aria-label]="i18n.pick(metric.label) + ': ' + metric.value"
+          >
+            <line x1="6" y1="14" x2="174" y2="14" class="cw-grid-line" />
+            <line x1="6" y1="35" x2="174" y2="35" class="cw-grid-line" />
+            <line x1="6" y1="56" x2="174" y2="56" class="cw-grid-base" />
+
+            @for (bar of metric.bars; track $index) {
+              <rect
+                class="cw-bar"
+                [attr.x]="barX($index)"
+                [attr.y]="barY(bar)"
+                width="18"
+                [attr.height]="barHeight(bar)"
+                rx="2"
+              />
+            }
+
+            <polyline
+              class="cw-line"
+              fill="none"
+              [attr.points]="polylinePoints(metric.bars)"
+            />
+
+            @for (bar of metric.bars; track $index) {
+              <circle
+                class="cw-dot"
+                [attr.cx]="pointX($index)"
+                [attr.cy]="barY(bar)"
+                r="2.6"
+              />
+            }
+          </svg>
+
+          <p class="cw-metric-detail">{{ i18n.pick(metric.detail) }}</p>
+        </div>
+      </article>
+    }
+  </div>
+
+  <div class="cs-panel">
+    <div class="cs-panel-header">
+      <div class="cw-stream-title">
+        <span>{{ i18n.text('Career & Delivery Log Stream', 'Career & Delivery Log Stream') }}</span>
+        <span class="cs-badge cs-badge-neutral">
+          {{ filteredLogs().length }} {{ i18n.text('eventos', 'events') }}
+        </span>
+      </div>
+
+      <div class="cw-filter-group" role="tablist" [attr.aria-label]="i18n.text('Filtrar por nível de log', 'Filter by log level')">
+        @for (level of logFilters; track level) {
+          <button
+            type="button"
+            role="tab"
+            class="cw-filter-btn"
+            [class.is-active]="activeLevel() === level"
+            [attr.aria-selected]="activeLevel() === level"
+            (click)="setLevel(level)"
+          >
+            <span>{{ level }}</span>
+            <span class="cw-filter-count">{{ countForLevel(level) }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="cw-table-wrap">
+      <table class="cs-table">
+        <thead>
+          <tr>
+            <th>{{ i18n.text('Período', 'Timestamp') }}</th>
+            <th>{{ i18n.text('Nível', 'Level') }}</th>
+            <th>{{ i18n.text('Log Stream / Empresa', 'Log Stream / Company') }}</th>
+            <th>{{ i18n.text('Evento de Entrega', 'Delivery Event') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (entry of filteredLogs(); track entry.id) {
+            <tr>
+              <td class="cw-col-time">{{ i18n.pick(entry.period) }}</td>
+              <td class="cw-col-level">
+                <span [class]="'cs-badge ' + levelBadgeClass(entry.level)">
+                  {{ entry.level }}
+                </span>
+              </td>
+              <td class="cw-col-stream">
+                <div class="cw-company">{{ entry.company }}</div>
+                <code class="cs-arn">{{ entry.stream }}</code>
+              </td>
+              <td class="cw-col-msg">{{ i18n.pick(entry.message) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <app-cloudwatch-logs />
+</section>

@@ -1,0 +1,125 @@
+:host {
+  display: block;
+  --arch-purple: #8e6bd8;
+}
+
+.arch-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.arch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+  @media (max-width: 1100px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.arch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.arch-edge {
+  fill: none;
+  stroke: var(--cs-border-strong);
+  stroke-width: 1.6;
+  &.is-dashed {
+    stroke-dasharray: 5 4;
+  }
+}
+
+.arch-dot {
+  fill: var(--cs-accent);
+  &.is-ext {
+    fill: var(--arch-purple);
+  }
+  &.is-hidden {
+    visibility: hidden;
+  }
+}
+
+.arch-node {
+  cursor: pointer;
+  outline: none;
+  --kind: var(--cs-accent);
+  &[data-kind='queue'] { --kind: var(--cs-brand); }
+  &[data-kind='data'] { --kind: var(--cs-success); }
+  &[data-kind='ops'] { --kind: var(--cs-info); }
+  &[data-kind='external'] { --kind: var(--arch-purple); }
+}
+.arch-node-box {
+  fill: var(--cs-bg-surface-alt);
+  stroke: var(--cs-border-strong);
+  stroke-width: 1.2;
+  transition: stroke 0.15s ease;
+}
+.arch-node-bar {
+  fill: var(--kind);
+}
+.arch-node:hover .arch-node-box,
+.arch-node:focus-visible .arch-node-box {
+  stroke: var(--kind);
+  stroke-width: 2;
+}
+.arch-node.is-selected .arch-node-box {
+  stroke: var(--kind);
+  stroke-width: 2.4;
+}
+.arch-node-title {
+  fill: var(--cs-text-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: var(--cs-font-sans);
+}
+.arch-node-sub {
+  fill: var(--cs-text-secondary);
+  font-size: 10.5px;
+  font-family: var(--cs-font-sans);
+}
+
+.arch-note {
+  margin: 10px 0 0;
+  font-size: 0.8rem;
+  color: var(--cs-text-secondary);
+  a {
+    color: var(--cs-accent);
+    margin-left: 6px;
+  }
+}
+
+.arch-what {
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--cs-text-primary);
+}
+.arch-h {
+  margin: 14px 0 6px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--cs-text-secondary);
+}
+.arch-bullets {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--cs-text-primary);
+}
+.arch-edge-label {
+  color: var(--cs-text-secondary);
+  font-size: 0.78rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-node-box {
+    transition: none;
+  }
+}

@@ -1,0 +1,162 @@
+<section class="bill-page">
+  <header class="cs-page-header">
+    <div>
+      <h1 class="cs-page-title">{{ serviceMeta().name }}</h1>
+      <p class="cs-page-subtitle">{{ i18n.pick(serviceMeta().description) }}</p>
+    </div>
+    <span class="cs-arn">{{ serviceMeta().arnOrId }}</span>
+  </header>
+
+  <div class="bill-alert" role="status">
+    <span class="bill-alert-icon" aria-hidden="true">!</span>
+    <div class="bill-alert-text">
+      <strong>{{ i18n.text('Alerta de orçamento', 'Budget alert') }}:</strong>
+      {{ i18n.text("Orçamento 'Contratar o Arthur' em 0% — nenhum custo incorrido ainda.", "Budget 'Hire Arthur' at 0% — no costs incurred yet.") }}
+      <span class="bill-alert-action">
+        {{ i18n.text('Ação recomendada:', 'Recommended action:') }}
+        <a routerLink="/services/sns">{{ i18n.text('entrar em contato', 'get in touch') }} ({{ contactName() }})</a>
+      </span>
+    </div>
+  </div>
+
+  <div class="bill-tiles">
+    <article class="cs-panel bill-tile">
+      <span class="bill-tile-label">{{ i18n.text('Gasto total (4 anos)', 'Total spend (4 years)') }}</span>
+      <strong class="bill-tile-value">{{ fmt(totalHours()) }} h</strong>
+      <span class="bill-tile-sub">{{ i18n.text('10/2022 – hoje · estimado', '10/2022 – today · estimated') }}</span>
+    </article>
+    <article class="cs-panel bill-tile">
+      <span class="bill-tile-label">{{ i18n.text('Previsão do mês atual', 'Current month forecast') }}</span>
+      <strong class="bill-tile-value">~160 h</strong>
+      <span class="bill-tile-sub">
+        @for (f of forecast(); track f.s.key) {
+          {{ label(f.s) }} {{ f.h }}h{{ $last ? '' : ' · ' }}
+        }
+      </span>
+    </article>
+    <article class="cs-panel bill-tile">
+      <span class="bill-tile-label">{{ i18n.text('Principal serviço', 'Top service') }}</span>
+      <strong class="bill-tile-value">{{ label(topService().s) }}</strong>
+      <span class="bill-tile-sub">{{ fmt(topService().h) }} h</span>
+    </article>
+  </div>
+
+  <article class="cs-panel">
+    <div class="cs-panel-header">
+      <span>
+        {{ i18n.text('Custo por ano', 'Cost by year') }}
+        <span class="bill-note">{{ i18n.text('alocação estimada (ilustrativa)', 'estimated allocation (illustrative)') }}</span>
+      </span>
+      <div class="bill-toggle" role="group" [attr.aria-label]="i18n.text('Agrupar por', 'Group by')">
+        <button type="button" class="cs-btn cs-btn-sm" [class.is-on]="groupBy() === 'area'" [attr.aria-pressed]="groupBy() === 'area'" (click)="setGroup('area')">
+          {{ i18n.text('Área técnica', 'Technology area') }}
+        </button>
+        <button type="button" class="cs-btn cs-btn-sm" [class.is-on]="groupBy() === 'company'" [attr.aria-pressed]="groupBy() === 'company'" (click)="setGroup('company')">
+          {{ i18n.text('Empresa', 'Company') }}
+        </button>
+      </div>
+    </div>
+    <div class="cs-panel-body">
+      <div class="bill-chart-wrap">
+        <svg class="bill-chart" [attr.viewBox]="'0 0 ' + W + ' ' + H" role="img" aria-labelledby="bill-title bill-desc" (mouseleave)="hovered.set(null)">
+          <title id="bill-title">{{ i18n.text('Alocação estimada de tempo por ano', 'Estimated time allocation by year') }}</title>
+          <desc id="bill-desc">
+            {{ i18n.text('Gráfico de barras empilhadas, em horas estimadas, de 2022 a 2026. Valores ilustrativos; veja a tabela abaixo.', 'Stacked bar chart of estimated hours from 2022 to 2026. Illustrative values; see the table below.') }}
+          </desc>
+
+          @for (t of ticks(); track t) {
+            <line class="bill-grid" [attr.x1]="pad.l" [attr.x2]="W - pad.r" [attr.y1]="yFor(t)" [attr.y2]="yFor(t)" />
+            <text class="bill-axis" [attr.x]="pad.l - 8" [attr.y]="yFor(t) + 4" text-anchor="end">{{ fmt(t) }}</text>
+          }
+          <text class="bill-axis" x="12" y="150" transform="rotate(-90 12 150)" text-anchor="middle">{{ i18n.text('horas (est.)', 'hours (est.)') }}</text>
+
+          @for (col of columns(); track col.year; let i = $index) {
+            <g
+              class="bill-col"
+              tabindex="0"
+              [attr.aria-label]="col.year + ': ' + fmt(col.total) + ' h'"
+              (mouseenter)="hovered.set({ col: i, key: null })"
+              (focus)="hovered.set({ col: i, key: null })"
+              (blur)="hovered.set(null)"
+            >
+              <rect class="bill-hit" [attr.x]="barX(i) - 8" [attr.y]="pad.t" [attr.width]="barW + 16" [attr.height]="H - pad.t - pad.b" />
+              @for (seg of segments(col); track seg.s.key) {
+                <rect
+                  class="bill-seg"
+                  [class.is-dim]="hovered() && hovered()!.key && hovered()!.key !== seg.s.key"
+                  [attr.x]="barX(i)"
+                  [attr.y]="seg.y"
+                  [attr.width]="barW"
+                  [attr.height]="seg.h"
+                  [attr.fill]="seg.s.color"
+                  (mouseenter)="hovered.set({ col: i, key: seg.s.key })"
+                />
+              }
+              <text class="bill-axis" [attr.x]="barX(i) + barW / 2" [attr.y]="H - 12" text-anchor="middle">{{ col.year }}</text>
+            </g>
+          }
+        </svg>
+
+        @if (tooltip(); as tip) {
+          <div class="bill-tooltip" role="presentation" [style.left.%]="tip.left">
+            <strong>{{ tip.year }} · {{ fmt(tip.total) }} h</strong>
+            @for (it of tip.items; track it.s.key) {
+              <div class="bill-tip-row" [class.is-active]="tip.key === it.s.key">
+                <span class="bill-swatch" [style.background]="it.s.color"></span>
+                <span>{{ label(it.s) }}</span>
+                <span class="bill-tip-val">{{ fmt(it.v) }} h</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+
+      <ul class="bill-legend">
+        @for (s of series(); track s.key) {
+          <li><span class="bill-swatch" [style.background]="s.color"></span>{{ label(s) }}</li>
+        }
+      </ul>
+      <p class="bill-disclaimer">
+        {{ i18n.text('Estimativa baseada nos períodos e stacks de cada experiência (160 h/mês, sobreposições divididas igualmente). Não é uma métrica real de horas trabalhadas.', 'Estimate based on the period and stack of each role (160 h/month, overlaps split evenly). Not a real measure of hours worked.') }}
+      </p>
+    </div>
+  </article>
+
+  <article class="cs-panel">
+    <div class="cs-panel-header">{{ i18n.text('Detalhamento de custos', 'Cost breakdown') }}</div>
+    <div class="bill-table-wrap">
+      <table class="cs-table">
+        <caption class="bill-sr">{{ i18n.text('Horas estimadas e participação por categoria, com tendência de 2026 contra 2025', 'Estimated hours and share per category, with 2026 vs 2025 trend') }}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{{ groupBy() === 'area' ? i18n.text('Serviço (área técnica)', 'Service (technology area)') : i18n.text('Serviço (empresa)', 'Service (company)') }}</th>
+            <th scope="col">{{ i18n.text('Custo (h, est.)', 'Cost (h, est.)') }}</th>
+            <th scope="col">{{ i18n.text('Participação', 'Share') }}</th>
+            <th scope="col">{{ i18n.text('Tendência 2026', '2026 trend') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of rows(); track r.series.key) {
+            <tr>
+              <th scope="row"><span class="bill-swatch" [style.background]="r.series.color"></span>{{ label(r.series) }}</th>
+              <td>{{ fmt(r.hours) }}</td>
+              <td>
+                <span class="bill-share"><span class="bill-share-bar" [style.width.%]="r.share" [style.background]="r.series.color"></span></span>
+                {{ r.share.toFixed(1) }}%
+              </td>
+              <td>
+                @if (r.trend >= 1) {
+                  <span class="cs-badge cs-badge-warning"><span aria-hidden="true">▲</span> {{ trendLabel(r.trend) }}</span>
+                } @else if (r.trend <= -1) {
+                  <span class="cs-badge cs-badge-info"><span aria-hidden="true">▼</span> {{ trendLabel(r.trend) }}</span>
+                } @else {
+                  <span class="cs-badge cs-badge-neutral"><span aria-hidden="true">►</span> {{ trendLabel(r.trend) }}</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </article>
+</section>

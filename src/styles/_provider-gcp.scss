@@ -1,0 +1,56 @@
+// Google Cloud console: rounded cards with soft elevation instead of borders, Material-like buttons.
+[data-provider='gcp'] {
+  .cs-panel {
+    border-color: transparent;
+    border-radius: 12px;
+    box-shadow: 0 1px 2px #3c40434d, 0 1px 3px 1px #3c404326;
+  }
+
+  .cs-panel-header {
+    padding: 14px 20px;
+    background: var(--cs-bg-surface);
+    border-bottom-color: var(--cs-border);
+    font-weight: 500;
+  }
+
+  .cs-btn {
+    border-radius: 18px;
+    padding: 7px 18px;
+    font-weight: 500;
+    background: transparent;
+    color: var(--cs-accent);
+    border-color: var(--cs-border);
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--cs-accent) 10%, transparent);
+      border-color: var(--cs-border);
+    }
+  }
+
+  .cs-btn-primary,
+  .cs-btn-primary:hover:not(:disabled) {
+    background: var(--cs-brand);
+    border-color: var(--cs-brand);
+    color: var(--cs-brand-contrast);
+  }
+
+  .cs-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+    box-shadow: 0 1px 2px #3c40434d, 0 1px 3px 1px #3c404326;
+  }
+
+  .cs-badge,
+  .cs-tag {
+    border-radius: 12px;
+  }
+
+  .cs-input,
+  .cs-select {
+    border-radius: 8px;
+  }
+
+  .cs-page-title {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+}

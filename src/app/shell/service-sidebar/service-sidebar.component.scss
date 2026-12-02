@@ -1,0 +1,214 @@
+.cs-sidebar {
+  position: sticky;
+  top: var(--cs-topbar-h);
+  display: flex;
+  flex-direction: column;
+  width: 248px;
+  height: calc(100vh - var(--cs-topbar-h));
+  background: var(--cs-bg-surface);
+  border-right: 1px solid var(--cs-border);
+  overflow-y: auto;
+  flex-shrink: 0;
+  transition: width 0.18s ease, transform 0.2s ease, visibility 0s linear 0s;
+
+  // visibility: hidden removes the links from the Tab order while collapsed
+  &.is-collapsed { width: 0; border-right: 0; overflow: hidden; visibility: hidden; transition: width 0.18s ease, transform 0.2s ease, visibility 0s linear 0.2s; }
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--cs-border);
+  background: var(--cs-bg-surface-alt);
+}
+
+.sidebar-title {
+  font: 700 0.74rem/1 var(--cs-font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cs-text-secondary);
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 8px;
+  flex: 1;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: var(--cs-radius-sm);
+  border-left: 3px solid transparent;
+  color: var(--cs-text-primary);
+  text-decoration: none;
+
+  &:hover { background: var(--cs-bg-surface-alt); }
+
+  &.is-active {
+    background: color-mix(in srgb, var(--cs-accent) 13%, transparent);
+    border-left-color: var(--cs-brand);
+
+    .sidebar-icon,
+    .sidebar-name { color: var(--cs-accent); }
+  }
+}
+
+.sidebar-icon { display: inline-flex; color: var(--cs-text-secondary); flex-shrink: 0; }
+.sidebar-meta { display: flex; flex-direction: column; min-width: 0; }
+.sidebar-name { font: 600 0.82rem/1.25 var(--cs-font-sans); }
+
+.sidebar-cat {
+  font-size: 0.7rem;
+  color: var(--cs-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-footer {
+  margin: 10px;
+  padding: 10px 12px;
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-bg-surface-alt);
+  border: 1px solid var(--cs-border);
+  font-size: 0.74rem;
+}
+
+.footer-heading { font-weight: 700; margin-bottom: 6px; }
+.footer-row { display: flex; justify-content: space-between; gap: 8px; margin-top: 3px; }
+.footer-label { color: var(--cs-text-secondary); }
+.footer-val { text-align: right; font-weight: 500; &.mono { font-family: var(--cs-font-mono); } }
+.cs-sidebar-backdrop { display: none; }
+
+@media (max-width: 899px) {
+  .cs-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: var(--cs-topbar-h) 0 0 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 44;
+  }
+
+  .cs-sidebar {
+    position: fixed;
+    top: var(--cs-topbar-h);
+    left: 0;
+    bottom: 0;
+    width: 260px;
+    height: auto;
+    z-index: 45;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0s linear 0.2s;
+
+    &.is-open { transform: translateX(0); visibility: visible; transition: transform 0.2s ease, visibility 0s linear 0s; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45); }
+    &.is-collapsed { width: 260px; border-right: 1px solid var(--cs-border); }
+  }
+}
+
+.sidebar-nav-spacer { flex: 1; }
+
+/* ---------- Azure portal menu ---------- */
+.cs-sidebar[data-prov='azure'] {
+  width: 240px;
+  background: var(--cs-bg-surface);
+  font-family: var(--cs-font-sans);
+
+  .az-top { display: flex; flex-direction: column; padding-top: 4px; }
+  .az-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: 38px;
+    padding: 0 12px 0 14px;
+    border: 0;
+    border-left: 3px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--cs-text-primary);
+    font: 400 0.84rem/1 var(--cs-font-sans);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    &:hover { background: var(--cs-bg-surface-alt); }
+    &:focus-visible { outline: 1px solid var(--cs-accent); outline-offset: -2px; }
+    &.is-active { background: var(--cs-bg-surface-alt); border-left-color: var(--cs-accent); font-weight: 600; }
+  }
+  .az-create { color: var(--cs-accent); font-weight: 600; }
+  .az-plus { display: inline-flex; align-items: center; justify-content: center; width: 20px; font-size: 1.5rem; font-weight: 300; line-height: 1; flex-shrink: 0; }
+  .az-glyph { display: inline-flex; width: 20px; justify-content: center; flex-shrink: 0; color: var(--cs-accent); }
+  .az-chev { margin-left: auto; color: var(--cs-text-secondary); transition: transform 0.15s; &.up { transform: rotate(180deg); } }
+  .az-heading { padding: 14px 14px 6px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.08em; color: var(--cs-text-secondary); border-top: 1px solid var(--cs-border); margin-top: 4px; }
+
+  .sidebar-nav { gap: 0; padding: 0 0 8px; }
+  .sidebar-link {
+    gap: 12px;
+    height: 36px;
+    padding: 0 12px 0 14px;
+    border-radius: 0;
+    border-left: 3px solid transparent;
+    &:hover { background: var(--cs-bg-surface-alt); }
+    &.is-active { background: var(--cs-bg-surface-alt); border-left-color: var(--cs-accent); .sidebar-name { color: var(--cs-text-primary); font-weight: 600; } }
+  }
+  .az-sq { width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 2px; color: #fff !important; svg { width: 13px; height: 13px; } }
+  .sidebar-name { font: 400 0.84rem/1.2 var(--cs-font-sans); }
+  .sidebar-footer { margin: 0; padding: 10px 14px; border: 0; border-top: 1px solid var(--cs-border); border-radius: 0; background: none; }
+}
+
+/* ---------- Google Cloud nav drawer ---------- */
+.cs-sidebar[data-prov='gcp'] {
+  width: 272px;
+  background: var(--cs-bg-surface);
+  border-right: 0;
+  box-shadow: 1px 0 3px #3c40431f;
+  font-family: var(--cs-font-sans);
+
+  .gc-top { display: flex; flex-direction: column; padding: 8px 12px 0 0; }
+  .gc-item,
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 40px;
+    padding: 0 12px 0 24px;
+    border: 0;
+    border-radius: 0 20px 20px 0;
+    color: var(--cs-text-primary);
+    text-decoration: none;
+    font: 500 0.875rem/1 var(--cs-font-sans);
+    &:hover { background: var(--cs-header-hover); }
+    &:focus-visible { outline: 2px solid var(--cs-accent); outline-offset: -2px; }
+    &.is-active { background: color-mix(in srgb, var(--cs-accent) 16%, transparent); .sidebar-icon, .sidebar-name { color: var(--cs-accent); } }
+    .sidebar-icon { width: 20px; justify-content: center; }
+    .sidebar-name { font: 500 0.875rem/1 var(--cs-font-sans); }
+  }
+  .gc-heading { padding: 18px 24px 8px; margin-top: 8px; border-top: 1px solid var(--cs-border); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em; color: var(--cs-text-secondary); }
+  .sidebar-nav { gap: 0; padding: 0 12px 8px 0; }
+  .sidebar-footer { margin: 8px 12px; padding: 12px 14px; border: 0; border-radius: 12px; background: var(--cs-bg-surface-alt); }
+}
+:host-context([data-theme='light']) .cs-sidebar[data-prov='gcp'] .is-active { background: #e8f0fe; .sidebar-icon, .sidebar-name { color: #1967d2; } }
+
+/* Azure: collapsed = 48px icon rail (desktop only; on mobile the sidebar is an overlay) */
+@media (min-width: 900px) {
+  .cs-sidebar[data-prov='gcp'].is-collapsed { width: 0; box-shadow: none; overflow: hidden; visibility: hidden; }
+  .cs-sidebar[data-prov='azure'].is-collapsed {
+    width: 48px;
+    visibility: visible;
+    border-right: 1px solid var(--cs-border);
+    overflow-x: hidden;
+    .lbl, .sidebar-meta, .sidebar-footer { display: none; }
+    .az-item, .sidebar-link { padding: 0; justify-content: center; gap: 0; }
+    .az-item { padding-left: 0; }
+    .az-heading { display: none; }
+    .az-top { padding-top: 4px; }
+    .az-sq { margin-left: 0; }
+  }
+}

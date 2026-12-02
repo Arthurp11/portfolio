@@ -1,0 +1,71 @@
+@if (isOpen()) {
+  <div class="cp-backdrop" (mousedown)="onBackdrop($event)">
+    <div class="cp-dialog" role="dialog" aria-modal="true" [attr.aria-label]="labels().title">
+      <div class="cp-input-row">
+        <span class="cp-prompt" aria-hidden="true">{{ isActionsMode() ? '>' : '⌕' }}</span>
+        <input
+          #input
+          class="cp-input"
+          type="text"
+          role="combobox"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          aria-autocomplete="list"
+          aria-controls="cp-listbox"
+          aria-expanded="true"
+          [attr.aria-activedescendant]="activeId()"
+          [attr.aria-label]="labels().title"
+          [placeholder]="placeholder()"
+          [value]="query()"
+          (input)="onInput($event)"
+          (keydown)="onInputKeydown($event)"
+        />
+        <kbd class="cp-kbd">esc</kbd>
+      </div>
+
+      <div #list class="cp-list" id="cp-listbox" role="listbox" [attr.aria-label]="labels().title">
+        @for (row of rows(); track row.entry.id + row.index) {
+          @if (row.header) {
+            <div class="cp-group" role="presentation">{{ row.header }}</div>
+          }
+          <div
+            class="cp-option"
+            role="option"
+            [id]="'cp-opt-' + row.index"
+            [class.active]="row.index === activeIndex()"
+            [attr.aria-selected]="row.index === activeIndex()"
+            (mouseenter)="hover(row.index)"
+            (click)="execute(row.entry)"
+          >
+            <span class="cp-icon" aria-hidden="true">{{ row.entry.icon }}</span>
+            <span class="cp-text">
+              <span class="cp-label">
+                @for (s of row.entry.labelSegs; track $index) {
+                  @if (s.hit) { <mark>{{ s.text }}</mark> } @else { {{ s.text }} }
+                }
+              </span>
+              <span class="cp-sub">
+                @for (s of row.entry.subSegs; track $index) {
+                  @if (s.hit) { <mark>{{ s.text }}</mark> } @else { {{ s.text }} }
+                }
+              </span>
+            </span>
+            @if (row.entry.id === 'copy-email' && copied()) {
+              <span class="cp-copied" role="status">✓ {{ labels().copied }}</span>
+            }
+          </div>
+        } @empty {
+          <div class="cp-empty" role="status">{{ labels().empty }}</div>
+        }
+      </div>
+
+      <div class="cp-footer" aria-hidden="true">
+        <span><kbd class="cp-kbd">↑↓</kbd> {{ labels().nav }}</span>
+        <span><kbd class="cp-kbd">↵</kbd> {{ labels().select }}</span>
+        <span><kbd class="cp-kbd">esc</kbd> {{ labels().close }}</span>
+        <span><kbd class="cp-kbd">&gt;</kbd> {{ labels().cmds }}</span>
+      </div>
+    </div>
+  </div>
+}

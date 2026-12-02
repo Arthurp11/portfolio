@@ -1,0 +1,178 @@
+<section class="lambda-page">
+  <header class="cs-page-header">
+    <div>
+      <p class="lambda-eyebrow">{{ state.terms().fnEyebrow }}</p>
+      <h1 class="cs-page-title">
+        {{ i18n.pick(state.terms().fnTitle) }}
+      </h1>
+      <p class="cs-page-subtitle">
+        {{ i18n.pick(state.terms().fnSubtitle) }}
+      </p>
+    </div>
+
+    <code class="cs-arn">{{ state.terms().fnPattern }}</code>
+  </header>
+
+  <div class="cs-panel">
+    <div class="cs-panel-body lambda-filter-bar">
+      <span class="lambda-filter-label">
+        {{ i18n.text('Filtrar por tecnologia:', 'Filter by technology:') }}
+      </span>
+      <div class="lambda-filter-chips" role="group" [attr.aria-label]="i18n.text('Filtro de tecnologias', 'Technology filter')">
+        @for (filter of filters; track filter) {
+          <button
+            type="button"
+            class="lambda-filter-chip"
+            [class.is-active]="activeFilter() === filter"
+            [attr.aria-pressed]="activeFilter() === filter"
+            (click)="setFilter(filter)"
+          >
+            <span>{{ filterLabel(filter) }}</span>
+            <span class="lambda-chip-count">{{ countForFilter(filter) }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <article class="cs-panel">
+    <div class="cs-panel-header">
+      <div class="lambda-table-title">
+        <span>{{ i18n.pick(state.terms().fnListTitle) }}</span>
+        <span class="cs-badge cs-badge-info">
+          {{ filteredExperiences().length }}/{{ experiences.length }}
+        </span>
+      </div>
+      <span class="lambda-table-hint">
+        {{ i18n.text('Clique em uma função para ver gatilhos, stack e entregas', 'Select a function to inspect triggers, stack, and deliveries') }}
+      </span>
+    </div>
+
+    <div class="lambda-table-wrap">
+      <table class="cs-table">
+        <thead>
+          <tr>
+            <th>{{ i18n.pick(state.terms().fnNameLabel) }}</th>
+            <th>{{ i18n.text('Empresa', 'Company') }}</th>
+            <th>{{ i18n.text('Cargo', 'Role') }}</th>
+            <th>{{ i18n.text('Período', 'Period') }}</th>
+            <th>{{ i18n.text('Ambiente', 'Environment') }}</th>
+            <th>Runtime</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (exp of filteredExperiences(); track exp.id) {
+            <tr
+              class="lambda-row"
+              [class.is-selected]="selectedExperience()?.id === exp.id"
+              tabindex="0"
+              [attr.aria-selected]="selectedExperience()?.id === exp.id"
+              (click)="selectExperience(exp.id)"
+              (keydown.enter)="selectExperience(exp.id)"
+              (keydown.space)="$event.preventDefault(); selectExperience(exp.id)"
+            >
+              <td>
+                <span class="lambda-fn-name">{{ state.functionName(exp) }}</span>
+              </td>
+              <td class="lambda-company">{{ exp.company }}</td>
+              <td>{{ i18n.pick(exp.role) }}</td>
+              <td class="lambda-period">{{ i18n.pick(exp.period) }}</td>
+              <td>
+                <span
+                  class="cs-badge"
+                  [class.cs-badge-success]="exp.environment === 'production'"
+                  [class.cs-badge-info]="exp.environment === 'internship'"
+                >
+                  <span class="lambda-env-dot" aria-hidden="true"></span>
+                  {{ exp.environment }}
+                </span>
+              </td>
+              <td class="lambda-runtime">{{ exp.runtime }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  @if (selectedExperience(); as exp) {
+    <article class="cs-panel lambda-detail-panel">
+      <div class="cs-panel-header">
+        <div class="lambda-detail-heading">
+          <span class="lambda-detail-fn">{{ state.functionName(exp) }}</span>
+          <span class="lambda-detail-role">
+            {{ i18n.pick(exp.role) }} &middot; {{ exp.company }}
+          </span>
+        </div>
+
+        <div class="lambda-detail-badges">
+          <span
+            class="cs-badge"
+            [class.cs-badge-success]="exp.environment === 'production'"
+            [class.cs-badge-info]="exp.environment === 'internship'"
+          >
+            {{ exp.environment }}
+          </span>
+          <span class="cs-badge cs-badge-neutral">{{ i18n.pick(exp.period) }}</span>
+        </div>
+      </div>
+
+      <div class="cs-panel-body lambda-detail-body">
+        <div class="lambda-overview-meta">
+          <div class="lambda-meta-item">
+            <span class="lambda-meta-label">{{ state.terms().fnIdLabel }}</span>
+            <code class="cs-arn">{{ getFunctionArn(exp) }}</code>
+          </div>
+          <div class="lambda-meta-item">
+            <span class="lambda-meta-label">Runtime</span>
+            <span class="lambda-meta-value">{{ exp.runtime }}</span>
+          </div>
+          <div class="lambda-meta-item">
+            <span class="lambda-meta-label">{{ i18n.text('Local', 'Location') }}</span>
+            <span class="lambda-meta-value">{{ exp.location }}</span>
+          </div>
+        </div>
+
+        <div class="cs-grid-2">
+          <div class="lambda-subcard">
+            <h2 class="lambda-subcard-title">
+              {{ i18n.text('Gatilhos & Fontes de Evento', 'Triggers & Event Sources') }}
+            </h2>
+            <div class="lambda-chip-list">
+              @for (trigger of exp.triggers; track trigger) {
+                <span class="cs-badge cs-badge-info">{{ trigger }}</span>
+              }
+            </div>
+            @if (exp.id === 'acanto-fullstack') {
+              <a class="cs-btn cs-btn-sm" routerLink="/services/architecture" style="margin-top: 12px">
+                {{ i18n.text('Ver diagrama de arquitetura →', 'View architecture diagram →') }}
+              </a>
+            }
+          </div>
+
+          <div class="lambda-subcard">
+            <h2 class="lambda-subcard-title">
+              {{ i18n.text('Stack & Camadas (Layers)', 'Stack & Layers') }}
+            </h2>
+            <div class="lambda-chip-list">
+              @for (tech of exp.stack; track tech) {
+                <span class="cs-tag">{{ tech }}</span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="lambda-subcard">
+          <h2 class="lambda-subcard-title">
+            {{ i18n.text('Entregas & Arquitetura Executada', 'Deliveries & Executed Architecture') }}
+          </h2>
+          <ul class="lambda-bullets">
+            @for (bullet of i18n.pick(exp.bullets); track bullet) {
+              <li>{{ bullet }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    </article>
+  }
+</section>

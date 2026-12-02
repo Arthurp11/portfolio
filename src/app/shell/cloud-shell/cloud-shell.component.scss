@@ -1,0 +1,232 @@
+:host {
+  // Terminal palette per provider (AWS default). The terminal stays dark in every theme, like the real consoles.
+  --sh-bg: #0b1117;
+  --sh-header: #161d26;
+  --sh-bar: #0f161e;
+  --sh-brand: #ff9900;
+  --sh-accent: #539fe5;
+}
+:host-context([data-provider='azure']) {
+  --sh-bg: #0c0c0c;
+  --sh-header: #1b1a19;
+  --sh-bar: #141414;
+  --sh-brand: #0078d4;
+  --sh-accent: #4ea6f5;
+}
+:host-context([data-provider='gcp']) {
+  --sh-bg: #202124;
+  --sh-header: #2d2e31;
+  --sh-bar: #28292c;
+  --sh-brand: #8ab4f8;
+  --sh-accent: #81c995;
+}
+
+.cs-cloudshell {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  height: 310px;
+  max-height: 80vh;
+  background: var(--sh-bg);
+  color: #e6edf3;
+  border-top: 2px solid var(--sh-brand);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+  font-family: var(--cs-font-mono);
+  transition: height 0.18s ease;
+
+  &.is-tall {
+    height: 60vh;
+  }
+}
+
+.cs-cloudshell__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px;
+  background: var(--sh-header);
+  border-bottom: 1px solid #2a3647;
+  font-family: var(--cs-font-sans);
+}
+
+.cs-cloudshell__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #e6edf3;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cs-cloudshell__dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--sh-brand);
+  box-shadow: 0 0 8px rgba(255, 153, 0, 0.7);
+}
+
+.cs-cloudshell__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cs-cloudshell__btn {
+  padding: 3px 9px;
+  font-family: var(--cs-font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #e6edf3;
+  background: #1c2633;
+  border: 1px solid #3b4b60;
+  border-radius: var(--cs-radius-sm);
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--sh-accent);
+    color: #ffffff;
+  }
+
+  &--close:hover {
+    border-color: var(--sh-brand);
+    color: var(--sh-brand);
+  }
+}
+
+.cs-cloudshell__output {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  cursor: text;
+}
+
+.cs-cloudshell__line {
+  margin: 0 0 6px;
+  font-family: inherit;
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  &--command {
+    color: var(--sh-brand);
+    font-weight: 600;
+  }
+
+  &--info {
+    color: var(--sh-accent);
+  }
+
+  &--error {
+    color: #f85149;
+  }
+
+  &--json {
+    color: #a5d6ff;
+  }
+}
+
+.cs-cloudshell__chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  overflow-x: auto;
+  background: var(--sh-bar);
+  border-top: 1px solid #1e2a38;
+}
+
+.cs-cloudshell__chip {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  color: var(--sh-accent);
+  background: rgba(83, 159, 229, 0.1);
+  border: 1px solid rgba(83, 159, 229, 0.32);
+  border-radius: 999px;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--sh-brand);
+    border-color: var(--sh-brand);
+    background: rgba(255, 153, 0, 0.12);
+  }
+}
+
+.cs-cloudshell__prompt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--sh-bg);
+  border-top: 1px solid #1e2a38;
+  cursor: text;
+}
+
+.cs-cloudshell__prompt {
+  flex-shrink: 0;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--sh-brand);
+}
+
+.cs-cloudshell__input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e6edf3;
+  font-family: inherit;
+  font-size: 0.82rem;
+
+  &::placeholder {
+    color: #6e7c8c;
+  }
+}
+
+@media (max-width: 640px) {
+  .cs-cloudshell {
+    height: 52vh;
+  }
+}
+
+.cs-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cs-seg {
+  &--ok { color: #3fb950; }
+  &--err { color: #f85149; }
+  &--mut { color: #7d8b99; }
+  &--acc { color: var(--sh-accent); }
+  &--warn { color: #d29922; }
+  &--key { color: var(--sh-brand); font-weight: 600; }
+  &--link {
+    color: var(--sh-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+
+    &:hover { color: var(--sh-brand); }
+  }
+}

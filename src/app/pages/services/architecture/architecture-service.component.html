@@ -1,0 +1,111 @@
+<section class="arch-page">
+  <header class="cs-page-header">
+    <div>
+      <h1 class="cs-page-title">{{ serviceMeta().name }}</h1>
+      <p class="cs-page-subtitle">{{ i18n.pick(serviceMeta().description) }}</p>
+    </div>
+    <span class="cs-arn">{{ serviceMeta().arnOrId }}</span>
+  </header>
+
+  <div class="arch-layout">
+    <article class="cs-panel arch-canvas">
+      <div class="cs-panel-header">
+        <span>{{ i18n.text('Pipeline assíncrono · Acanto', 'Async pipeline · Acanto') }}</span>
+        <button
+          type="button"
+          class="cs-btn cs-btn-sm"
+          [attr.aria-pressed]="playing()"
+          (click)="togglePlay()"
+        >
+          {{ playing() ? i18n.text('Pausar', 'Pause') : i18n.text('Reproduzir', 'Play') }}
+        </button>
+      </div>
+      <div class="cs-panel-body">
+        <svg #svg class="arch-svg" viewBox="0 0 880 340" role="img" aria-labelledby="arch-title arch-desc">
+          <title id="arch-title">{{ i18n.text('Diagrama da arquitetura assíncrona da Acanto', 'Acanto asynchronous architecture diagram') }}</title>
+          <desc id="arch-desc">
+            {{ i18n.text(
+              'O cliente Angular chama a API NestJS, que enfileira mensagens. Workers serverless consomem a fila, gravam no PostgreSQL, enviam logs ao monitoramento e integram com Spedy. Um agendador aciona a fila e os workers. A API também conversa com o Stripe.',
+              'The Angular client calls the NestJS API, which enqueues messages. Serverless workers consume the queue, write to PostgreSQL, send logs to monitoring and integrate with Spedy. A scheduler triggers the queue and the workers. The API also talks to Stripe.'
+            ) }}
+          </desc>
+          <defs>
+            @for (e of edges; track e.id) {
+              <path [attr.id]="e.id" [attr.d]="e.d" />
+            }
+          </defs>
+
+          @for (e of edges; track e.id) {
+            <use class="arch-edge" [class.is-dashed]="e.dashed" [attr.href]="'#' + e.id" />
+          }
+
+          @for (e of edges; track e.id; let i = $index) {
+            @for (d of [0, 1]; track d) {
+              <circle class="arch-dot" [class.is-hidden]="reducedMotion && !playing()" r="3.6" cx="0" cy="0" [class.is-ext]="e.dashed">
+                <animateMotion dur="3.2s" repeatCount="indefinite" [attr.begin]="begin(i, d)">
+                  <mpath [attr.href]="'#' + e.id" />
+                </animateMotion>
+              </circle>
+            }
+          }
+
+          @for (n of nodes; track n.id) {
+            <g
+              class="arch-node"
+              [class.is-selected]="selectedId() === n.id"
+              [attr.data-kind]="n.kind"
+              role="button"
+              tabindex="0"
+              [attr.aria-label]="nodeLabel(n)"
+              [attr.aria-pressed]="selectedId() === n.id"
+              (click)="select(n.id)"
+              (keydown.enter)="select(n.id)"
+              (keydown.space)="select(n.id); $event.preventDefault()"
+            >
+              <rect class="arch-node-box" [attr.x]="n.x - nodeW / 2" [attr.y]="n.y - nodeH / 2" [attr.width]="nodeW" [attr.height]="nodeH" rx="8" />
+              <rect class="arch-node-bar" [attr.x]="n.x - nodeW / 2" [attr.y]="n.y - nodeH / 2" width="5" [attr.height]="nodeH" rx="2" />
+              <text class="arch-node-title" [attr.x]="n.x" [attr.y]="n.y - 3" text-anchor="middle">{{ title(n) }}</text>
+              <text class="arch-node-sub" [attr.x]="n.x" [attr.y]="n.y + 14" text-anchor="middle">{{ i18n.pick(n.subtitle) }}</text>
+            </g>
+          }
+        </svg>
+
+        @if (!isAws()) {
+          <p class="arch-note">
+            {{ i18n.text('Originalmente construído na AWS; os nomes acima são os equivalentes em ' + providerName() + '.', 'Originally built on AWS; names above are the ' + providerName() + ' equivalents.') }}
+          </p>
+        }
+        <p class="arch-note arch-hint">
+          {{ i18n.text('Clique em um componente para ver o que ele faz.', 'Click a component to see what it does.') }}
+          <a routerLink="/services/lambda">{{ i18n.text('Ver experiências (workers)', 'See experiences (workers)') }}</a>
+        </p>
+      </div>
+    </article>
+
+    <aside class="cs-panel arch-detail" aria-live="polite">
+      <div class="cs-panel-header">
+        <span>{{ title(selected()) }}</span>
+        <span class="cs-badge cs-badge-neutral">{{ i18n.pick(selected().subtitle) }}</span>
+      </div>
+      <div class="cs-panel-body">
+        <p class="arch-what">{{ i18n.pick(selected().what) }}</p>
+        <h2 class="arch-h">{{ i18n.text('No meu trabalho', 'In my work') }}</h2>
+        <ul class="arch-bullets">
+          @for (b of i18n.pick(selected().bullets); track b) {
+            <li>{{ b }}</li>
+          }
+        </ul>
+        <h2 class="arch-h">{{ i18n.text('Conexões', 'Connections') }}</h2>
+        <ul class="arch-bullets">
+          @for (e of edges; track e.id) {
+            @if (e.from === selected().id) {
+              <li>→ {{ edgeTitle(e.to) }} <span class="arch-edge-label">({{ i18n.pick(e.label) }})</span></li>
+            } @else if (e.to === selected().id) {
+              <li>← {{ edgeTitle(e.from) }} <span class="arch-edge-label">({{ i18n.pick(e.label) }})</span></li>
+            }
+          }
+        </ul>
+      </div>
+    </aside>
+  </div>
+</section>

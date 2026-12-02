@@ -1,0 +1,48 @@
+@if (tour.active()) {
+  <div class="ot-root" data-testid="onboarding-tour">
+    @if (spot(); as box) {
+      <div
+        class="ot-spot"
+        aria-hidden="true"
+        [style.top.px]="box.top"
+        [style.left.px]="box.left"
+        [style.width.px]="box.width"
+        [style.height.px]="box.height"
+      ></div>
+    } @else {
+      <div class="ot-backdrop" aria-hidden="true"></div>
+    }
+
+    <section
+      #card
+      class="ot-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ot-title"
+      aria-describedby="ot-text"
+      [class.ot-card--float]="cardPos() !== null"
+      [style.top.px]="cardPos()?.top ?? null"
+      [style.left.px]="cardPos()?.left ?? null"
+    >
+      <p class="ot-count">{{ counter }}</p>
+
+      <div aria-live="polite">
+        <h2 id="ot-title" class="ot-title">{{ i18n.pick(step.title) }}</h2>
+        <p id="ot-text" class="ot-text">{{ i18n.pick(step.text) }}</p>
+      </div>
+
+      <footer class="ot-actions">
+        <button
+          type="button"
+          class="ot-btn ot-btn--ghost"
+          [disabled]="tour.isFirst()"
+          (click)="tour.prev()"
+        >{{ i18n.text('Voltar', 'Back') }}</button>
+        <button type="button" class="ot-btn ot-btn--ghost" (click)="tour.skip()">{{ i18n.text('Pular', 'Skip') }}</button>
+        <button #primary type="button" class="ot-btn ot-btn--primary" (click)="tour.next()">
+          {{ tour.isLast() ? i18n.text('Começar', 'Start') : i18n.text('Próximo', 'Next') }}
+        </button>
+      </footer>
+    </section>
+  </div>
+}

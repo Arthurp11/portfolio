@@ -1,0 +1,327 @@
+@switch (state.provider()) {
+  @case ('azure') { <app-azure-home /> }
+  @case ('gcp') { <app-gcp-home /> }
+  @default {
+<section class="console-home">
+  <header class="cs-page-header">
+    <div>
+      <h1 class="cs-page-title">
+        {{ state.terms().homeTitle }}
+      </h1>
+      <p class="cs-page-subtitle">
+        {{ i18n.pick(state.terms().accountLabel) }}: <span class="mono">{{ state.accountValue() }}</span> ·
+        {{ i18n.text('Região', 'Region') }}: <span class="mono">{{ state.activeRegion() }}</span> ·
+        {{ profile.name }}
+      </p>
+    </div>
+
+    <div class="row">
+      <button
+        type="button"
+        class="cs-btn"
+        [class.cs-btn-primary]="layoutService.customizeMode()"
+        (click)="layoutService.toggleCustomizeMode()"
+      >
+        {{
+          layoutService.customizeMode()
+            ? i18n.text('Concluir personalização', 'Done customizing')
+            : i18n.text('Personalizar widgets', 'Customize widgets')
+        }}
+      </button>
+      <button type="button" class="cs-btn" (click)="layoutService.resetLayout()">
+        {{ i18n.text('Resetar layout', 'Reset layout') }}
+      </button>
+    </div>
+  </header>
+
+  @if (layoutService.customizeMode()) {
+    <div class="cs-panel">
+      <div class="cs-panel-body col">
+        <div class="row muted">
+          <strong>{{ i18n.text('Visibilidade & Ordem dos Widgets', 'Widget Visibility & Order') }}</strong>
+          <span>
+            {{
+              i18n.text(
+                'Marque para exibir/ocultar ou arraste os painéis abaixo para reordenar.',
+                'Toggle visibility below or drag and drop panels to reorder.'
+              )
+            }}
+          </span>
+        </div>
+        <div class="row">
+          @for (item of layoutService.widgets(); track item.id) {
+            <label class="checklist-pill" [class.is-hidden]="!item.visible">
+              <input
+                type="checkbox"
+                [checked]="item.visible"
+                (change)="layoutService.toggleVisibility(item.id)"
+              />
+              <span>{{ i18n.pick(item.title) }}</span>
+            </label>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="widgets-grid">
+    @for (widget of layoutService.visibleWidgets(); track widget.id) {
+      <article
+        class="cs-panel widget-card"
+        [class.widget-span-full]="widget.span === 'full'"
+        [class.widget-span-wide]="widget.span === 'wide'"
+        [class.widget-span-half]="widget.span === 'half'"
+        [class.is-dragging]="draggedWidgetId() === widget.id"
+        [class.is-drag-over]="dragOverWidgetId() === widget.id && draggedWidgetId() !== widget.id"
+        [attr.draggable]="true"
+        (dragstart)="onDragStart($event, widget.id)"
+        (dragover)="onDragOver($event, widget.id)"
+        (dragleave)="onDragLeave(widget.id)"
+        (drop)="onDrop($event, widget.id)"
+        (dragend)="onDragEnd()"
+      >
+        <div class="cs-panel-header widget-header">
+          <div class="row">
+            <span class="drag-handle" [title]="i18n.text('Arrastar widget', 'Drag widget')" aria-hidden="true">
+              ⋮⋮
+            </span>
+            <h2>{{ i18n.pick(widget.title) }}</h2>
+          </div>
+
+          @if (layoutService.customizeMode()) {
+            <div class="row">
+              <button
+                type="button"
+                class="cs-btn cs-btn-sm"
+                [disabled]="isFirstWidget(widget.id)"
+                (click)="layoutService.stepWidget(widget.id, -1)"
+                [attr.aria-label]="i18n.text('Mover para cima', 'Move up')"
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                class="cs-btn cs-btn-sm"
+                [disabled]="isLastWidget(widget.id)"
+                (click)="layoutService.stepWidget(widget.id, 1)"
+                [attr.aria-label]="i18n.text('Mover para baixo', 'Move down')"
+              >
+                ↓
+              </button>
+              <button
+                type="button"
+                class="cs-btn cs-btn-sm"
+                (click)="layoutService.toggleVisibility(widget.id)"
+              >
+                {{ i18n.text('Ocultar', 'Hide') }}
+              </button>
+            </div>
+          }
+        </div>
+
+        <div class="cs-panel-body col widget-body">
+          @switch (widget.id) {
+            @case ('welcome') {
+              <div class="split">
+                <div>
+                  <p class="muted">
+                    {{
+                      i18n.text(
+                        'Olá! Explore a trajetória e arquitetura de',
+                        'Hello! Explore the engineering console of'
+                      )
+                    }}
+                  </p>
+                  <h3 class="welcome-name">{{ profile.name }}</h3>
+                  <p class="welcome-role">{{ i18n.pick(profile.roleTitle) }} · {{ i18n.pick(profile.location) }}</p>
+                </div>
+                <span class="cs-badge cs-badge-success">
+                  <span class="status-dot"></span>
+                  {{ i18n.pick(profile.availability) }}
+                </span>
+              </div>
+
+              <p class="welcome-summary">{{ i18n.pick(profile.summary) }}</p>
+
+              <div class="row push-bottom">
+                <a class="cs-btn cs-btn-primary" routerLink="/services/iam">
+                  {{ state.terms().linkIam }} · {{ i18n.text('Sobre & Skills', 'About & Skills') }}
+                </a>
+                <a class="cs-btn" routerLink="/services/lambda">
+                  {{ state.terms().linkFn }} · {{ i18n.text('Experiência', 'Experience') }}
+                </a>
+                <a class="cs-btn" routerLink="/services/s3">
+                  {{ state.terms().linkStorage }} · {{ i18n.text('Projetos', 'Projects') }}
+                </a>
+              </div>
+            }
+
+            @case ('recently-visited') {
+              <ul class="col recent-list">
+                @for (svc of recentServices(); track svc.key) {
+                  <li>
+                    <a class="tile tile-link" [routerLink]="svc.route">
+                      <div class="split">
+                        <span class="recent-name">{{ svc[state.provider()].name }}</span>
+                        <span class="cs-badge cs-badge-neutral">
+                          {{ i18n.pick(svc[state.provider()].category) }}
+                        </span>
+                      </div>
+                      <p class="muted">{{ i18n.pick(svc[state.provider()].description) }}</p>
+                    </a>
+                  </li>
+                }
+              </ul>
+            }
+
+            @case ('career-health') {
+              <div class="tile">
+                <div class="row">
+                  <span class="status-dot"></span>
+                  <span class="health-company">{{ currentRole.company }}</span>
+                  <span class="cs-badge cs-badge-success">
+                    {{ i18n.text('Em produção', 'Healthy · Prod') }}
+                  </span>
+                </div>
+                <p class="muted">
+                  {{ i18n.pick(currentRole.role) }} · <span class="mono">{{ i18n.pick(currentRole.period) }}</span>
+                </p>
+                <p class="health-highlight">
+                  {{
+                    i18n.text(
+                      'Pipeline assíncrono com Amazon SQS, AWS Lambda e EventBridge Scheduler + servidor MCP criado por iniciativa própria para contadores.',
+                      'Async pipeline with Amazon SQS, AWS Lambda & EventBridge Scheduler + custom MCP server built for company accountants.'
+                    )
+                  }}
+                </p>
+                <div class="row">
+                  @for (trigger of currentRole.triggers.slice(0, 4); track trigger) {
+                    <span class="cs-tag">{{ trigger }}</span>
+                  }
+                </div>
+              </div>
+
+              <div class="col timeline-list">
+                @for (exp of timelineExperiences; track exp.id) {
+                  <div class="timeline-item">
+                    <strong>{{ exp.company }}</strong>
+                    <span class="timeline-role">{{ i18n.pick(exp.role) }}</span>
+                    <span class="muted mono">{{ i18n.pick(exp.period) }}</span>
+                  </div>
+                }
+              </div>
+
+              <div class="push-bottom">
+                <a class="accent-link" routerLink="/services/lambda">
+                  {{ i18n.text('Ver detalhes em ' + state.terms().linkFn + ' →', 'Inspect details in ' + state.terms().linkFn + ' →') }}
+                </a>
+              </div>
+            }
+
+            @case ('cloudwatch-metrics') {
+              <div class="cs-grid-2">
+                @for (metric of statMetrics; track metric.id) {
+                  <div class="tile">
+                    <div class="split">
+                      <span class="metric-value">{{ metric.value }}</span>
+                      <svg class="sparkline" viewBox="0 0 48 22" aria-hidden="true">
+                        @for (bar of metric.bars; track $index) {
+                          <rect
+                            [attr.x]="$index * 10"
+                            [attr.y]="22 - (bar / 100) * 20"
+                            width="6"
+                            [attr.height]="(bar / 100) * 20"
+                            rx="1.5"
+                          />
+                        }
+                      </svg>
+                    </div>
+                    <p class="metric-label">{{ i18n.pick(metric.label) }}</p>
+                    <span class="metric-trend mono">{{ metric.trend }}</span>
+                  </div>
+                }
+              </div>
+
+              <div class="push-bottom">
+                <a class="accent-link" routerLink="/services/cloudwatch">
+                  {{ i18n.text('Abrir ' + state.terms().linkMonitor + ' →', 'Open ' + state.terms().linkMonitor + ' →') }}
+                </a>
+              </div>
+            }
+
+            @case ('featured-projects') {
+              <div class="cs-grid-2">
+                @for (project of featuredProjects; track project.id) {
+                  <div class="tile">
+                    <div class="split">
+                      <h3 class="project-title">{{ i18n.pick(project.name) }}</h3>
+                      <span class="cs-badge cs-badge-info">{{ project.badge }}</span>
+                    </div>
+                    <p class="muted">{{ i18n.pick(project.description) }}</p>
+                    <div class="row">
+                      @for (tech of project.stack.slice(0, 5); track tech) {
+                        <span class="cs-tag">{{ tech }}</span>
+                      }
+                    </div>
+                    <a
+                      class="accent-link mono"
+                      [href]="project.repoUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub: {{ project.repoName }} ↗
+                    </a>
+                  </div>
+                }
+              </div>
+
+              <div class="push-bottom">
+                <a class="accent-link" routerLink="/services/s3">
+                  {{ i18n.text('Explorar todos os projetos em ' + state.terms().linkStorage + ' →', 'Browse all projects in ' + state.terms().linkStorage + ' →') }}
+                </a>
+              </div>
+            }
+
+            @case ('quick-actions') {
+              <div class="cs-grid-2">
+                <button type="button" class="tile tile-link action-btn" (click)="state.setCloudShellOpen(true)">
+                  <span class="action-title">&gt;_ CloudShell</span>
+                  <span class="action-sub">
+                    {{ i18n.text('Abrir terminal interativo', 'Open interactive shell') }}
+                  </span>
+                </button>
+
+                <button type="button" class="tile tile-link action-btn" (click)="state.setViewMode('cv')">
+                  <span class="action-title">📄 {{ i18n.text('CV Clássico', 'Classic CV') }}</span>
+                  <span class="action-sub">
+                    {{ i18n.text('Visualizar / exportar PDF', 'View / export PDF') }}
+                  </span>
+                </button>
+
+                <a class="tile tile-link action-btn" routerLink="/services/sns">
+                  <span class="action-title">✉ {{ i18n.text('Contato (' + state.terms().linkContact + ')', 'Contact (' + state.terms().linkContact + ')') }}</span>
+                  <span class="action-sub">
+                    {{ i18n.text('E-mail, LinkedIn e WhatsApp', 'Email, LinkedIn & phone') }}
+                  </span>
+                </a>
+
+                <button type="button" class="tile tile-link action-btn" (click)="copyEmail()">
+                  <span class="action-title">
+                    {{
+                      emailCopied()
+                        ? i18n.text('✓ E-mail copiado!', '✓ Email copied!')
+                        : i18n.text('Copiar E-mail', 'Copy Email')
+                    }}
+                  </span>
+                  <span class="action-sub mono">{{ emailContact?.value }}</span>
+                </button>
+              </div>
+            }
+          }
+        </div>
+      </article>
+    }
+  </div>
+</section>
+  }
+}

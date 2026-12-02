@@ -1,0 +1,127 @@
+<section class="sns-page">
+  <header class="cs-page-header">
+    <div>
+      <h1 class="cs-page-title">{{ serviceMeta().name }}</h1>
+      <p class="cs-page-subtitle">{{ i18n.pick(serviceMeta().description) }}</p>
+    </div>
+    <span class="cs-arn">{{ serviceMeta().arnOrId }}</span>
+  </header>
+
+  <div class="cs-grid-2">
+    @for (link of contacts; track link.id) {
+      <article class="cs-panel sns-card">
+        <div class="cs-panel-header sns-card-header">
+          <div class="sns-card-title">
+            <span>{{ i18n.pick(link.label) }}</span>
+            <span class="cs-badge cs-badge-info">{{ link.protocol }}</span>
+          </div>
+          <span class="cs-badge cs-badge-success">{{ i18n.text('Confirmado', 'Confirmed') }}</span>
+        </div>
+
+        <div class="cs-panel-body sns-card-body">
+          <code class="cs-arn">{{ endpointArn(link) }}</code>
+          <div class="sns-endpoint-value">{{ link.value }}</div>
+
+          <div class="sns-actions">
+            @if (link.copyable) {
+              <button
+                type="button"
+                class="cs-btn cs-btn-sm"
+                [class.is-copied]="copiedId() === link.id"
+                (click)="copyValue(link)"
+              >
+                @if (copiedId() === link.id) {
+                  {{ i18n.text('Copiado!', 'Copied!') }} ✓
+                } @else {
+                  {{ i18n.text('Copiar', 'Copy') }}
+                }
+              </button>
+            }
+
+            <a
+              class="cs-btn cs-btn-primary cs-btn-sm"
+              [href]="link.href"
+              [attr.target]="isExternalWeb(link) ? '_blank' : null"
+              [attr.rel]="isExternalWeb(link) ? 'noopener noreferrer' : null"
+            >
+              {{ i18n.text('Abrir canal', 'Open endpoint') }} ↗
+            </a>
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  <article class="cs-panel">
+    <div class="cs-panel-header">
+      <span>{{ i18n.text('Publicar Mensagem (mailto:)', 'Publish Message (mailto:)') }}</span>
+      <code class="cs-arn">{{ targetEmail }}</code>
+    </div>
+
+    <form class="cs-panel-body sns-form" (submit)="publishMessage($event)">
+      <div class="sns-presets">
+        <span class="sns-label">{{ i18n.text('Modelos rápidos:', 'Quick subjects:') }}</span>
+        <button
+          type="button"
+          class="cs-btn cs-btn-sm"
+          (click)="applyPresetSubject(i18n.text('Oportunidade Full Stack · Console Portfolio', 'Full Stack Opportunity · Console Portfolio'))"
+        >
+          {{ i18n.text('Oportunidade Full Stack', 'Full Stack Role') }}
+        </button>
+        <button
+          type="button"
+          class="cs-btn cs-btn-sm"
+          (click)="applyPresetSubject(i18n.text('Projeto Cloud / Serverless', 'Cloud / Serverless Project'))"
+        >
+          {{ i18n.text('Projeto Cloud', 'Cloud Project') }}
+        </button>
+      </div>
+
+      <div class="sns-field">
+        <label class="sns-label" for="sns-subject">{{ i18n.text('Assunto', 'Subject') }}</label>
+        <input
+          id="sns-subject"
+          type="text"
+          class="cs-input"
+          [value]="subject()"
+          (input)="onSubjectInput($event)"
+          [placeholder]="i18n.text('Ex: Vaga Desenvolvedor Full Stack', 'e.g. Full Stack Developer Role')"
+        />
+      </div>
+
+      <div class="sns-field">
+        <label class="sns-label" for="sns-message">{{ i18n.text('Mensagem', 'Message') }}</label>
+        <textarea
+          id="sns-message"
+          rows="4"
+          class="cs-input sns-textarea"
+          [value]="message()"
+          (input)="onMessageInput($event)"
+          [placeholder]="i18n.text('Escreva sua mensagem para Arthur...', 'Write your message to Arthur...')"
+        ></textarea>
+      </div>
+
+      <div class="sns-form-footer">
+        <a
+          class="cs-btn cs-btn-primary"
+          [href]="mailtoHref()"
+          [class.is-disabled]="!canPublish()"
+          [attr.aria-disabled]="!canPublish()"
+          (click)="canPublish() ? published.set(true) : $event.preventDefault()"
+        >
+          {{ i18n.text('Abrir cliente de e-mail', 'Publish via mailto:') }} ↗
+        </a>
+
+        <button type="submit" class="cs-btn" [disabled]="!canPublish()">
+          {{ i18n.text('Enviar agora', 'Send message') }}
+        </button>
+
+        @if (published()) {
+          <span class="cs-badge cs-badge-success">
+            {{ i18n.text('Payload pronto no aplicativo de e-mail', 'Payload opened in mail client') }}
+          </span>
+        }
+      </div>
+    </form>
+  </article>
+</section>
