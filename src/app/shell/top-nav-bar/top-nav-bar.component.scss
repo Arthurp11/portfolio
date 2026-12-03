@@ -80,6 +80,7 @@
 .t-it, .t-isub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .t-it { font-weight: 600; }
 .t-chip { padding: 3px 7px; border: 1px solid var(--cs-header-border); font-size: 0.74rem; }
+.t-chip-av { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
 .t-provmenu { left: auto; right: 0; min-width: 190px; padding: 6px; }
 .t-glyph { color: var(--cs-brand); flex-shrink: 0; }
 .t-btxt-strong { font-size: 0.9rem; letter-spacing: -0.01em; }

@@ -12,6 +12,7 @@ import {
 export const PROFILE_DATA: ProfileData = {
   name: 'Arthur Smiths Primo',
   shortName: 'arthur-primo',
+  photoUrl: 'profile.jpg',
   accountId: '1190-4821-7053',
   regionAws: 'sa-east-1 (Pelotas, RS)',
   regionAzure: 'brazilsouth (Pelotas, RS)',

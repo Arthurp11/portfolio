@@ -29,6 +29,7 @@ export interface CloudServiceDefinition {
 export interface ProfileData {
   name: string;
   shortName: string;
+  photoUrl: string;
   accountId: string;
   regionAws: string;
   regionAzure: string;
