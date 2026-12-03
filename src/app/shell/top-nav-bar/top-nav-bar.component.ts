@@ -36,13 +36,6 @@ export class TopNavBarComponent {
 
   readonly services = CLOUD_SERVICES;
   readonly profile = PROFILE_DATA;
-  readonly initials = PROFILE_DATA.name
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((w) => w[0])
-    .filter((_, i, a) => i === 0 || i === a.length - 1)
-    .join('')
-    .toUpperCase();
 
   readonly servicesOpen = signal(false);
   readonly providerOpen = signal(false);

@@ -123,7 +123,9 @@
           @switch (widget.id) {
             @case ('welcome') {
               <div class="split">
-                <div>
+                <div class="welcome-id">
+                  <img class="welcome-photo" [src]="profile.photoUrl" [alt]="profile.name" width="72" height="72" />
+                  <div>
                   <p class="muted">
                     {{
                       i18n.text(
@@ -134,6 +136,7 @@
                   </p>
                   <h3 class="welcome-name">{{ profile.name }}</h3>
                   <p class="welcome-role">{{ i18n.pick(profile.roleTitle) }} · {{ i18n.pick(profile.location) }}</p>
+                  </div>
                 </div>
                 <span class="cs-badge cs-badge-success">
                   <span class="status-dot"></span>

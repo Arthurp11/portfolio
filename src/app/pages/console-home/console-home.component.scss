@@ -30,6 +30,11 @@
 .widget-body { flex: 1; gap: 14px; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cs-success); flex-shrink: 0; }
 
+.welcome-id { display: flex; align-items: center; gap: 14px; }
+.welcome-photo {
+  width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  border: 2px solid var(--cs-border); background: var(--cs-bg-surface-alt);
+}
 .welcome-name { font-size: 1.25rem; font-weight: 700; }
 .welcome-role { font-size: 0.85rem; color: var(--cs-accent); }
 .welcome-summary { font-size: 0.875rem; line-height: 1.55; color: var(--cs-text-secondary); }

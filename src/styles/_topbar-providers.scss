@@ -31,6 +31,10 @@
   font: 600 0.72rem/1 var(--cs-font-sans);
   letter-spacing: 0.02em;
 }
+.cs-topbar .t-av-img {
+  object-fit: cover;
+  padding: 0;
+}
 .cs-topbar .cs-panel.t-prefs { right: 0; left: auto; min-width: 250px; padding: 6px; }
 .cs-topbar .t-static { cursor: default; &:hover { background: none; } }
 .cs-topbar .t-prefs .t-show-sm { display: none; }

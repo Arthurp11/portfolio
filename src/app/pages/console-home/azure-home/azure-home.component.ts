@@ -50,6 +50,7 @@ const ICONS: Record<string, string> = {
     <div class="az">
       <!-- Welcome hero -->
       <section class="hero">
+        <img class="hero-photo" [src]="profile.photoUrl" [alt]="profile.name" width="96" height="96" />
         <div class="hero-text">
           <h1>{{ i18n.text('Bem-vindo ao Azure!', 'Welcome to Azure!') }}</h1>
           <p class="who">
@@ -226,6 +227,10 @@ const ICONS: Record<string, string> = {
     svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
     .hero { border: 1px solid var(--az-border); border-radius: 2px; padding: 20px 24px; background: var(--cs-bg-surface); border-left: 4px solid #0078d4; }
+    .hero { display: flex; align-items: flex-start; gap: 20px; }
+    .hero-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--az-border); }
+    .hero-text { min-width: 0; }
+    @media (max-width: 600px) { .hero { flex-direction: column; } .hero-photo { width: 72px; height: 72px; } }
     .who { font-size: 15px; margin-bottom: 4px; }
     .meta { font-size: 13px; color: var(--cs-text-secondary); margin-bottom: 10px; }
     .avail { display: inline-flex; align-items: center; gap: 6px; }
