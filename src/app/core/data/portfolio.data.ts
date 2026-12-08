@@ -71,7 +71,7 @@ export const CLOUD_SERVICES: CloudServiceDefinition[] = [
         pt: 'Painel inicial com widgets customizáveis, métricas e acessos recentes.',
         en: 'Initial dashboard with customizable widgets, metrics, and recent services.',
       },
-      arnOrId: 'arn:aws:console:sa-east-1:119048217053:home',
+      arnOrId: 'arn:aws:console:sa-east-1:809958511284:home',
     },
     azure: {
       name: 'Azure Portal Home',
@@ -106,7 +106,7 @@ export const CLOUD_SERVICES: CloudServiceDefinition[] = [
         pt: 'Perfil profissional, formação, idiomas e políticas de competências técnicas.',
         en: 'Professional profile, education, languages, and technical skill policies.',
       },
-      arnOrId: 'arn:aws:iam::119048217053:user/arthur-primo',
+      arnOrId: 'arn:aws:iam::809958511284:user/arthur-primo',
     },
     azure: {
       name: 'Entra ID · Sobre & Skills',
@@ -141,7 +141,7 @@ export const CLOUD_SERVICES: CloudServiceDefinition[] = [
         pt: 'Funções em produção: trajetória na Acanto, Instituto Sigales e COINPEL.',
         en: 'Production workloads: career history at Acanto, Instituto Sigales, and COINPEL.',
       },
-      arnOrId: 'arn:aws:lambda:sa-east-1:119048217053:function:career',
+      arnOrId: 'arn:aws:lambda:sa-east-1:809958511284:function:career',
     },
     azure: {
       name: 'Azure Functions · Experiência',
@@ -211,7 +211,7 @@ export const CLOUD_SERVICES: CloudServiceDefinition[] = [
         pt: 'Métricas de impacto em produção, usuários ativos e logs cronológicos de entregas.',
         en: 'Production impact metrics, active users, and chronological delivery logs.',
       },
-      arnOrId: 'arn:aws:cloudwatch:sa-east-1:119048217053:dashboard/impact',
+      arnOrId: 'arn:aws:cloudwatch:sa-east-1:809958511284:dashboard/impact',
     },
     azure: {
       name: 'Azure Monitor · Métricas & Logs',
@@ -246,7 +246,7 @@ export const CLOUD_SERVICES: CloudServiceDefinition[] = [
         pt: 'Canais diretos de contato: e-mail, LinkedIn, GitHub e telefone.',
         en: 'Direct contact channels: email, LinkedIn, GitHub, and phone.',
       },
-      arnOrId: 'arn:aws:sns:sa-east-1:119048217053:hire-arthur',
+      arnOrId: 'arn:aws:sns:sa-east-1:809958511284:hire-arthur',
     },
     azure: {
       name: 'Communication Services · Contato',
@@ -281,7 +281,7 @@ export const CLOUD_SERVICES: CloudServiceDefinition[] = [
         pt: 'Onde o tempo foi investido: alocação estimada por tecnologia e empresa ao longo de 4 anos.',
         en: 'Where time was invested: estimated allocation by technology and company over 4 years.',
       },
-      arnOrId: 'arn:aws:billing::119048217053:cost-explorer',
+      arnOrId: 'arn:aws:billing::809958511284:cost-explorer',
     },
     azure: {
       name: 'Cost Management',
@@ -316,7 +316,7 @@ export const CLOUD_SERVICES: CloudServiceDefinition[] = [
         pt: 'Diagrama animado do pipeline assíncrono da Acanto: API, fila, workers, agendador e integrações.',
         en: 'Animated diagram of the Acanto async pipeline: API, queue, workers, scheduler and integrations.',
       },
-      arnOrId: 'arn:aws:composer:sa-east-1:119048217053:project/acanto-async',
+      arnOrId: 'arn:aws:composer:sa-east-1:809958511284:project/acanto-async',
     },
     azure: {
       name: 'Architecture · Resource visualizer',
