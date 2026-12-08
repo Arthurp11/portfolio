@@ -54,20 +54,22 @@ const NODES: ArchNode[] = [
     x: 260,
     y: 100,
     kind: 'compute',
-    title: { aws: 'NestJS API', azure: 'NestJS API', gcp: 'NestJS API' },
-    subtitle: { pt: 'Fluxo síncrono', en: 'Synchronous flow' },
+    title: { aws: 'NestJS on Lambda', azure: 'NestJS on Functions', gcp: 'NestJS on Cloud Run' },
+    subtitle: { pt: 'Rotas serverless', en: 'Serverless routes' },
     what: {
-      pt: 'API em NestJS que responde rápido ao cliente e delega o trabalho pesado ou agendado para a fila, mantendo o fluxo síncrono enxuto.',
-      en: 'NestJS API that answers the client quickly and hands heavy or scheduled work to the queue, keeping the synchronous flow lean.',
+      pt: 'API em NestJS com todas as rotas serverless. Responde rápido ao cliente, delega o trabalho pesado ou agendado para a fila e recebe os webhooks de serviços externos.',
+      en: 'NestJS API with every route running serverless. It answers the client quickly, hands heavy or scheduled work to the queue and receives webhooks from external services.',
     },
     bullets: {
       pt: [
         'Retirada de processamentos pesados e agendados do fluxo síncrono da API',
+        'Rotas que recebem webhooks (Spedy, Stripe) e atualizam o banco',
         'Deploys diários em produção',
         'Colaboração na integração com o gateway Stripe',
       ],
       en: [
         'Moved heavy and scheduled processing out of the synchronous API flow',
+        'Webhook routes (Spedy, Stripe) that update the database',
         'Daily production deploys',
         'Collaborated on the Stripe payment gateway integration',
       ],
@@ -185,12 +187,12 @@ const NODES: ArchNode[] = [
     title: same('Spedy (NF-e)'),
     subtitle: { pt: 'Integração externa', en: 'External integration' },
     what: {
-      pt: 'Serviço de notas fiscais eletrônicas. Integrei sozinho a API da Spedy, eliminando a emissão manual.',
-      en: 'Electronic invoice (NF-e) service. I integrated the Spedy API on my own, eliminating manual invoicing.',
+      pt: 'Serviço de notas fiscais eletrônicas. A emissão é assíncrona: o worker envia a nota, a Spedy a enfileira e transmite à prefeitura/SEFAZ, e o resultado volta por webhook para a API. Integrei sozinho a API da Spedy, eliminando a emissão manual.',
+      en: 'Electronic invoice (NF-e) service. Issuing is asynchronous: the worker submits the invoice, Spedy queues it and sends it to the tax authority, and the result comes back to the API via webhook. I integrated the Spedy API on my own, eliminating manual invoicing.',
     },
     bullets: {
-      pt: ['Automação de NF-e com Spedy', 'Fim da emissão manual'],
-      en: ['NF-e automation with Spedy', 'No more manual invoicing'],
+      pt: ['Automação de NF-e com Spedy', 'Emissão assíncrona com retorno por webhook (autorizada, rejeitada, cancelada)', 'Fim da emissão manual'],
+      en: ['NF-e automation with Spedy', 'Async issuing with webhook callbacks (authorized, rejected, canceled)', 'No more manual invoicing'],
     },
   },
 ];
@@ -204,8 +206,16 @@ const EDGES: ArchEdge[] = [
   { id: 'e-queue-workers', from: 'queue', to: 'workers', d: `M${440 + hw} 100 L${620 - hw} 100`, label: { pt: 'consome', en: 'consume' } },
   { id: 'e-workers-logs', from: 'workers', to: 'logs', d: `M${620 + hw} 100 L${800 - hw} 100`, label: { pt: 'logs', en: 'logs' } },
   { id: 'e-workers-db', from: 'workers', to: 'db', d: `M620 ${100 + hh} L620 ${250 - hh}`, label: { pt: 'grava', en: 'writes' } },
-  { id: 'e-api-stripe', from: 'api', to: 'stripe', d: `M260 ${100 + hh} L260 ${250 - hh}`, dashed: true, label: { pt: 'pagamentos', en: 'payments' } },
-  { id: 'e-workers-spedy', from: 'workers', to: 'spedy', d: `M${620 + hw} ${100 + 16} C 760 140, 800 170, 800 ${250 - hh}`, dashed: true, label: { pt: 'NF-e', en: 'NF-e' } },
+  { id: 'e-api-stripe', from: 'api', to: 'stripe', d: `M260 ${100 + hh} L260 ${250 - hh}`, dashed: true, label: { pt: 'pagamentos e webhooks', en: 'payments & webhooks' } },
+  { id: 'e-workers-spedy', from: 'workers', to: 'spedy', d: `M${620 + hw} ${100 + 16} C 760 140, 800 170, 800 ${250 - hh}`, dashed: true, label: { pt: 'emite NF-e', en: 'issue NF-e' } },
+  {
+    id: 'e-spedy-api',
+    from: 'spedy',
+    to: 'api',
+    d: `M${800 + hw} 250 L872 250 L872 30 L280 30 L280 ${100 - hh}`,
+    dashed: true,
+    label: { pt: 'webhook de status', en: 'status webhook' },
+  },
   { id: 'e-sched-queue', from: 'scheduler', to: 'queue', d: `M440 ${250 - hh} L440 ${100 + hh}`, label: { pt: 'agenda', en: 'schedule' } },
   { id: 'e-sched-workers', from: 'scheduler', to: 'workers', d: `M${440 + hw} 250 C 535 250, 535 118, ${620 - hw} 118`, label: { pt: 'aciona', en: 'trigger' } },
 ];
@@ -263,6 +273,12 @@ export class ArchitectureServiceComponent implements OnInit {
 
   title(n: ArchNode): string {
     return n.title[this.state.provider()];
+  }
+
+  /** Shrinks long titles (e.g. "EventBridge Scheduler") so they stay inside the node box. */
+  titleSize(n: ArchNode): number {
+    const len = this.title(n).length;
+    return len <= 16 ? 12.5 : Math.max(9.5, +((12.5 * 16) / len).toFixed(1));
   }
 
   nodeLabel(n: ArchNode): string {

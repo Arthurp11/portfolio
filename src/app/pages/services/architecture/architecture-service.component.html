@@ -25,8 +25,8 @@
           <title id="arch-title">{{ i18n.text('Diagrama da arquitetura assíncrona da Acanto', 'Acanto asynchronous architecture diagram') }}</title>
           <desc id="arch-desc">
             {{ i18n.text(
-              'O cliente Angular chama a API NestJS, que enfileira mensagens. Workers serverless consomem a fila, gravam no PostgreSQL, enviam logs ao monitoramento e integram com Spedy. Um agendador aciona a fila e os workers. A API também conversa com o Stripe.',
-              'The Angular client calls the NestJS API, which enqueues messages. Serverless workers consume the queue, write to PostgreSQL, send logs to monitoring and integrate with Spedy. A scheduler triggers the queue and the workers. The API also talks to Stripe.'
+              'O cliente Angular chama a API NestJS serverless, que enfileira mensagens. Workers serverless consomem a fila, gravam no PostgreSQL, enviam logs ao monitoramento e emitem notas na Spedy, que devolve o status por webhook para a API. Um agendador aciona a fila e os workers. A API também conversa com o Stripe.',
+              'The Angular client calls the serverless NestJS API, which enqueues messages. Serverless workers consume the queue, write to PostgreSQL, send logs to monitoring and issue invoices through Spedy, which reports status back to the API via webhook. A scheduler triggers the queue and the workers. The API also talks to Stripe.'
             ) }}
           </desc>
           <defs>
@@ -64,7 +64,7 @@
             >
               <rect class="arch-node-box" [attr.x]="n.x - nodeW / 2" [attr.y]="n.y - nodeH / 2" [attr.width]="nodeW" [attr.height]="nodeH" rx="8" />
               <rect class="arch-node-bar" [attr.x]="n.x - nodeW / 2" [attr.y]="n.y - nodeH / 2" width="5" [attr.height]="nodeH" rx="2" />
-              <text class="arch-node-title" [attr.x]="n.x" [attr.y]="n.y - 3" text-anchor="middle">{{ title(n) }}</text>
+              <text class="arch-node-title" [attr.x]="n.x" [attr.y]="n.y - 3" [style.font-size.px]="titleSize(n)" text-anchor="middle">{{ title(n) }}</text>
               <text class="arch-node-sub" [attr.x]="n.x" [attr.y]="n.y + 14" text-anchor="middle">{{ i18n.pick(n.subtitle) }}</text>
             </g>
           }
