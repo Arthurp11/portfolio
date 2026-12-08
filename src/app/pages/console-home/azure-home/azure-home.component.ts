@@ -20,7 +20,7 @@ interface ResourceRow {
   icon: string;
 }
 
-const FEATURED_PROJECT_IDS = new Set(['mcp-brasil-api', 'ecommerce-api', 'terraform-azure', 'qrcode-aws-java']);
+const FEATURED_PROJECT_IDS = new Set(['ragnarok-files', 'mcp-brasil-api', 'ecommerce-api', 'terraform-azure']);
 
 const COLORS: Record<string, string> = {
   iam: '#0078d4',

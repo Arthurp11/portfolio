@@ -44,6 +44,13 @@
   background: var(--cs-bg-surface-alt); display: flex; flex-direction: column; gap: 6px;
 }
 
+.tile-preview {
+  display: block;
+  aspect-ratio: 5 / 3;
+  app-project-preview { height: 100%; transition: border-color .15s; }
+  &:hover app-project-preview { border-color: var(--cs-accent); }
+}
+
 .tile-link {
   text-decoration: none; color: inherit; transition: border-color .15s;
   &:hover { border-color: var(--cs-accent); }

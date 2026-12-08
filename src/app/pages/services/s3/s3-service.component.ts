@@ -5,6 +5,7 @@ import { PROJECTS } from '../../../core/data/portfolio.data';
 import { ProjectItem } from '../../../core/models/portfolio.model';
 import { ConsoleStateService } from '../../../core/services/console-state.service';
 import { I18nService } from '../../../core/services/i18n.service';
+import { ProjectPreviewComponent } from '../../../shared/project-preview.component';
 
 export type BucketFilterKey = 'all' | 'aws' | 'azure' | 'gcp' | 'ai' | 'fullstack';
 
@@ -17,7 +18,7 @@ interface FilterTab {
 @Component({
   selector: 'app-s3-service',
   standalone: true,
-  imports: [],
+  imports: [ProjectPreviewComponent],
   templateUrl: './s3-service.component.html',
   styleUrl: './s3-service.component.scss',
 })

@@ -13,18 +13,19 @@ import { CloudServiceDefinition, WidgetId } from '../../core/models/portfolio.mo
 import { ConsoleStateService } from '../../core/services/console-state.service';
 import { DashboardLayoutService } from '../../core/services/dashboard-layout.service';
 import { I18nService } from '../../core/services/i18n.service';
+import { ProjectPreviewComponent } from '../../shared/project-preview.component';
 
 const FEATURED_PROJECT_IDS = new Set([
+  'ragnarok-files',
   'mcp-brasil-api',
   'ecommerce-api',
   'terraform-azure',
-  'qrcode-aws-java',
 ]);
 
 @Component({
   selector: 'app-console-home',
   standalone: true,
-  imports: [RouterLink, AzureHomeComponent, GcpHomeComponent],
+  imports: [RouterLink, AzureHomeComponent, GcpHomeComponent, ProjectPreviewComponent],
   templateUrl: './console-home.component.html',
   styleUrl: './console-home.component.scss',
 })

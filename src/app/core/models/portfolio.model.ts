@@ -84,6 +84,14 @@ export interface ExperienceItem {
   bullets: Localized<string[]>;
 }
 
+export interface ProjectPreview {
+  /** Path under /public, e.g. 'projects/mcp-brasil-api.webm'. .mp4/.webm render as looping video; anything else as <img> (GIF, WebP, PNG). */
+  src: string;
+  alt: Localized;
+  /** Optional still frame shown before a video loads. */
+  poster?: string;
+}
+
 export interface ProjectItem {
   id: string;
   bucketName: string;
@@ -97,6 +105,7 @@ export interface ProjectItem {
   cloudTags: ('aws' | 'azure' | 'gcp' | 'ai' | 'fullstack')[];
   repoUrl: string;
   repoName: string;
+  preview?: ProjectPreview;
 }
 
 export interface ContactLink {

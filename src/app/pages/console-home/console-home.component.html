@@ -256,6 +256,11 @@
               <div class="cs-grid-2">
                 @for (project of featuredProjects; track project.id) {
                   <div class="tile">
+                    @if (project.preview; as preview) {
+                      <a class="tile-preview" routerLink="/services/s3" [queryParams]="{ bucket: project.id }">
+                        <app-project-preview [preview]="preview" />
+                      </a>
+                    }
                     <div class="split">
                       <h3 class="project-title">{{ i18n.pick(project.name) }}</h3>
                       <span class="cs-badge cs-badge-info">{{ project.badge }}</span>

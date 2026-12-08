@@ -173,8 +173,8 @@ export const CLOUD_SERVICES: CloudServiceDefinition[] = [
       shortName: 'S3',
       category: { pt: 'Armazenamento & Artefatos', en: 'Storage & Artifacts' },
       description: {
-        pt: 'Buckets de projetos reais: MCP Server, E-commerce NestJS/React, Terraform Azure e QR Code.',
-        en: 'Real project buckets: MCP Server, NestJS/React E-commerce, Azure Terraform, and QR Code.',
+        pt: 'Buckets de projetos reais: Ragnarök Files (jogo com LLM), MCP Server, E-commerce NestJS/React, Terraform Azure e QR Code.',
+        en: 'Real project buckets: Ragnarök Files (LLM game), MCP Server, NestJS/React E-commerce, Azure Terraform, and QR Code.',
       },
       arnOrId: 'arn:aws:s3:::arthur-primo-projects',
     },
@@ -193,8 +193,8 @@ export const CLOUD_SERVICES: CloudServiceDefinition[] = [
       shortName: 'Cloud Storage',
       category: { pt: 'Armazenamento & Artefatos', en: 'Storage & Artifacts' },
       description: {
-        pt: 'Buckets de projetos reais: MCP Server, E-commerce NestJS/React, Terraform Azure e QR Code.',
-        en: 'Real project buckets: MCP Server, NestJS/React E-commerce, Azure Terraform, and QR Code.',
+        pt: 'Buckets de projetos reais: Ragnarök Files (jogo com LLM), MCP Server, E-commerce NestJS/React, Terraform Azure e QR Code.',
+        en: 'Real project buckets: Ragnarök Files (LLM game), MCP Server, NestJS/React E-commerce, Azure Terraform, and QR Code.',
       },
       arnOrId: 'gs://arthur-primo-projects',
     },
@@ -570,6 +570,36 @@ export const EXPERIENCES: ExperienceItem[] = [
 ];
 
 export const PROJECTS: ProjectItem[] = [
+  {
+    id: 'ragnarok-files',
+    bucketName: 's3://arthur-projects/ragnarok-files',
+    azureContainerName: 'blob/ragnarok-files',
+    gcpBucketName: 'gs://arthur-primo-projects/ragnarok-files',
+    name: {
+      pt: 'Ragnarök Files',
+      en: 'Ragnarök Files',
+    },
+    description: {
+      pt: 'Jogo de mistério com mitologia nórdica em que os suspeitos são interpretados por um LLM local com memória via RAG. O jogador os interroga em texto livre e um LLM-as-a-judge avalia a acusação final. Tudo medido por evals: ~95% de acerto no classificador de pistas, 99% hit@3 na busca e 0/12 vazamentos sob ataque.',
+      en: 'Norse-mythology mystery game where suspects are played by a local LLM with RAG-backed memory. Players interrogate them in free text and an LLM-as-a-judge grades the final accusation. Every decision is backed by evals: ~95% clue-classifier accuracy, 99% hit@3 retrieval, and 0/12 secret leaks under attack.',
+    },
+    architectureNote: {
+      pt: 'Monorepo com Clean Architecture: RAG híbrido (vetor + full-text, RRF) no pgvector filtrado por permissão, cadeia de prompts, guardrails em camadas, tracing por chamada e servidor MCP. O LLM fica atrás de um port, então trocar de provedor é escrever um adapter.',
+      en: 'Clean Architecture monorepo: permission-filtered hybrid RAG (vector + full-text, RRF) on pgvector, prompt chain, layered guardrails, per-call tracing, and an MCP server. The LLM sits behind a port, so switching providers means writing one adapter.',
+    },
+    stack: ['TypeScript', 'Phaser', 'Fastify', 'Ollama', 'pgvector', 'RAG', 'MCP', 'Turborepo'],
+    badge: 'AI · LLM Game',
+    cloudTags: ['ai', 'fullstack'],
+    repoUrl: 'https://github.com/Arthurp11/ragnarok-files',
+    repoName: 'Arthurp11/ragnarok-files',
+    preview: {
+      src: 'projects/ragnarok-files-demo.mp4',
+      alt: {
+        pt: 'Partida de Ragnarök Files: o jogador examina pistas, interroga Fafnir em texto livre e faz a acusação',
+        en: 'A Ragnarök Files run: the player examines clues, interrogates Fafnir in free text, and makes the accusation',
+      },
+    },
+  },
   {
     id: 'mcp-brasil-api',
     bucketName: 's3://arthur-projects/mcp-brasil-api',

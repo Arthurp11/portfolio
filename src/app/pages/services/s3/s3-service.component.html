@@ -33,6 +33,9 @@
           <span class="s3-k">{{ state.terms().bucketUriLabel }}</span>
           <code class="cs-arn">{{ bucketIdentifier(bucket) }}</code>
         </div>
+        @if (bucket.preview; as preview) {
+          <app-project-preview class="s3-preview" [preview]="preview" />
+        }
         <p class="s3-desc">{{ i18n.pick(bucket.description) }}</p>
         <p class="s3-arch">
           <strong>{{ i18n.text('Arquitetura:', 'Architecture:') }}</strong>
@@ -92,6 +95,9 @@
               (click)="selectBucket(project.id)"
             >
               <td class="s3-col-bucket">
+                @if (project.preview; as preview) {
+                  <app-project-preview class="s3-thumb" [preview]="preview" />
+                }
                 <div class="s3-project-name">{{ i18n.pick(project.name) }}</div>
                 <code class="cs-arn">{{ bucketIdentifier(project) }}</code>
               </td>
